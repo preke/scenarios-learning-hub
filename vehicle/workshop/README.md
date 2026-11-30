@@ -6,6 +6,8 @@
 
 在本目录运行 `python3 build.py` 生成模块化入口。在项目根目录运行 `node vehicle/workshop/tutor-server.mjs`，浏览 `http://127.0.0.1:4173/vehicle/workshop/`。本地课程与离线导师可直接使用。三款 Accent GLB 及查看器依赖随本地工程提供。几何资源的来源与再发布条件见 `accent/UPSTREAM.md`。
 
+双击项目首页也可以进入整车爆炸图。构建脚本从原始 GLB 和 HDR 生成 `accent/offline/`，本地文件入口按需读取当前车型和光照，HTTP 入口直接读取原始文件。更新模型时，重新运行构建并一并提交对应的离线资源。
+
 混动版采用 48 V P0 前驱架构。坡道助力与回收试验使用 `mhev-lab.js`。0.50 kWh 为源模型容量，助力、回收和 SOC 限值为教学参数。
 
 - `reference.html` 和 `reference.js` 管理工作区布局、跨任务定位和样车状态。

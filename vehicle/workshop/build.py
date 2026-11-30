@@ -9,6 +9,23 @@ import base64
 import json
 
 BASE = Path(__file__).resolve().parent
+ACCENT_MIME = {".jpg": "image/jpeg", ".hdr": "application/octet-stream", ".glb": "model/gltf-binary"}
+
+
+def accent_data_uri(path):
+    payload = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{ACCENT_MIME[path.suffix]};base64,{payload}"
+
+
+def write_offline_models():
+    accent = BASE / "accent"
+    output = accent / "offline"
+    output.mkdir(exist_ok=True)
+    for path in sorted(accent.iterdir()):
+        if path.suffix in {".glb", ".hdr"}:
+            script = ("window.AccentEmbedded = window.AccentEmbedded || {};\n"
+                      f"window.AccentEmbedded[{json.dumps(path.name)}] = {json.dumps(accent_data_uri(path))};\n")
+            (output / (path.name + ".js")).write_text(script, encoding="ascii")
 
 
 def build(vehicle_dir, output, standalone):
@@ -52,12 +69,13 @@ def build(vehicle_dir, output, standalone):
             }
             data = "window.HubDepartmentMarks=" + json.dumps(marks) + ";\n" + data
         if p.name == "accent-atlas.js":
-            mime = {".jpg":"image/jpeg", ".hdr":"application/octet-stream", ".glb":"model/gltf-binary"}
-            assets = {f.name: "data:"+mime[f.suffix]+";base64,"+base64.b64encode(f.read_bytes()).decode()
-                      for f in sorted((BASE / "accent").iterdir()) if f.suffix in mime and not f.name.startswith(".")}
+            assets = {f.name: accent_data_uri(f) for f in sorted((BASE / "accent").iterdir())
+                      if f.suffix in ACCENT_MIME and not f.name.startswith(".")}
             data = "window.AccentEmbedded="+json.dumps(assets)+";\n"+data
         return "<script>\n" + re.sub(r"</script", lambda _: r"<\/script", data, flags=re.I) + "\n</script>"
 
+    if not standalone:
+        write_offline_models()
     template = (BASE / "reference.html").read_text(encoding="utf-8")
     if standalone:
         template = template.replace(' data-hub="../../index.html"', '')

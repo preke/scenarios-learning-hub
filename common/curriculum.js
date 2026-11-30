@@ -1,9 +1,19 @@
 // PolyU course summaries and the approved topic locations within each syllabus.
-// In each index rationale, **...** marks a phrase to highlight.
+// Note fragments complete “you will learn …” and “by …” after the UI supplies the course and scenario names.
+// **...** highlights a keyword.
 window.PolyUCourses = {
   "AP10006": {
     "title": "Physics II",
-    "rationale": "Use **optics** to trace light through a telescope and **Ohm’s law** to predict how a resistor changes LED current.",
+    "scenarioNotes": {
+      "telescope": [
+        "how a telescope’s **optics** focus light to form an image",
+        "tracing the path of light from the telescope’s mirror to the **camera** that records the moving object"
+      ],
+      "circuit": [
+        "how **Ohm’s law** relates the voltage across a resistor to the current through it",
+        "predicting how changing the resistor will affect the LED current and checking your prediction on the **ammeter**"
+      ]
+    },
     "department": "PM",
     "synopsis": "https://www.polyu.edu.hk/pm/-/media/department/pm/content/study/bsc-physics-x-aida-ie-subject-list/ap10006-physics-ii_2016.pdf?rev=2ab0a994d9aa4adfac2bef26c0ff0679&hash=E285449D13F68AE7C6A5A1D76E5F28CC#page=1",
     "topics": {
@@ -13,7 +23,16 @@ window.PolyUCourses = {
   },
   "ME42013": {
     "title": "Robot Mechanisms and Motion",
-    "rationale": "See how **joint motion** positions a robot’s gripper and how **gear ratios** affect a car’s ability to climb a hill.",
+    "scenarioNotes": {
+      "robot-arm": [
+        "how a robot’s **joint angles** determine where its gripper sits and which way it points",
+        "rotating one joint while holding the others still and watching how the **gripper** moves relative to the part"
+      ],
+      "vehicle": [
+        "how **gear ratios** change the torque delivered to a car’s wheels",
+        "testing two gear sets and comparing how much pulling force each provides for a **hill start**"
+      ]
+    },
     "department": "ME",
     "synopsis": "https://www.polyu.edu.hk/me/-/media/department/me/content/study/subject-list/me42013robot-mechanisms-and-motion20250515-cleancopy.pdf?hash=D7733A7E402BE21DCA27BA40404B6D86&rev=3b08fef2004641c9b658f987a528d77d#page=1",
     "topics": {
@@ -25,7 +44,16 @@ window.PolyUCourses = {
   },
   "EIE2110": {
     "title": "Basic Circuit Analysis and Electronics",
-    "rationale": "Use **DC circuit analysis** to choose a resistor for an LED and predict how much **current** a vehicle battery supplies on a climb.",
+    "scenarioNotes": {
+      "circuit": [
+        "how an LED’s **polarity** determines which way current can flow through it",
+        "wiring an LED and resistor **in series**, then reversing the LED to see whether it still lights"
+      ],
+      "vehicle": [
+        "why battery cell voltages add when cells are connected **in series**",
+        "changing the number of cells in series in the electric car and reading the resulting **pack voltage**"
+      ]
+    },
     "department": "EEE",
     "synopsis": "https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/subject-syllabi/eee-subject-syllabi/2025-11-ee-eie/eie2110_sdf_2025.pdf?hash=D8F3587DA6599038898674175CB14FAF&rev=4b1ece63b9a0470f969b219b72434a8d#page=1",
     "topics": {
@@ -35,7 +63,20 @@ window.PolyUCourses = {
   },
   "ISE204": {
     "title": "Instrumentation and Product Testing",
-    "rationale": "Use measurements to compare **motion trails** in telescope images, check **LED current** against its limits and **calibrate** a car’s wheel-speed sensor.",
+    "scenarioNotes": {
+      "telescope": [
+        "how **exposure time** affects the way a camera records a moving object",
+        "keeping the object’s speed fixed and comparing its **trail length** in short and long exposures"
+      ],
+      "circuit": [
+        "how **product testing** uses measurements to check whether a design meets its requirements",
+        "reading the ammeter and deciding whether the LED current falls within the specified **8–12 mA** range"
+      ],
+      "vehicle": [
+        "how to **calibrate a sensor** against a known reference",
+        "adjusting the wheel sensor’s **pulses per turn** and comparing its speed reading with the test roller’s speed"
+      ]
+    },
     "department": "ISE",
     "synopsis": "https://www.polyu.edu.hk/ise/-/media/department/ise/content/study/current-student/programme-related-info/subject-syllabi/ise204.doc?hash=D24C3CC836E68392BA5B2306C4D9A506&rev=3111719905ad4061a6c10e1d773ce1cf",
     "syllabusPdf": "https://www.polyu.edu.hk/ise/-/media/department/ise/content/study/current-student/programme-related-info/programme-document/45498-prd-2020.pdf?hash=9B81FDF2BDB3149368D460A248BEEB64&rev=681e43fdcc134ef2907c5ac512bb15fa#page=59",
@@ -48,7 +89,12 @@ window.PolyUCourses = {
   },
   "AP40013": {
     "title": "Energy Conversion and Storage with Machine Learning",
-    "rationale": "Compare a CubeSat’s **solar output** with its power demand to predict whether its **battery** charges or drains while the camera runs.",
+    "scenarioNotes": {
+      "cubesat": [
+        "how **solar cells** convert sunlight into electricity and when a battery supplies the shortfall",
+        "running the camera for ten minutes each in sunlight and in eclipse, then comparing the remaining **battery charge**"
+      ]
+    },
     "department": "PM",
     "synopsis": "https://www.polyu.edu.hk/pm/-/media/department/pm/content/study/bsc-physics-x-aida-ie-subject-list/ap40013_energy-conversion-and-storage-with-machine-learning_ar140.pdf?rev=225be37c9c654909a8976cb00a486c73&hash=22CD1CBF4762367E1D1351622503EF24#page=1",
     "topics": {
@@ -57,7 +103,12 @@ window.PolyUCourses = {
   },
   "ME34004": {
     "title": "Fluid Mechanics",
-    "rationale": "See how exhaust pipe diameter affects **pressure loss** and how the shape of a car changes its **drag**.",
+    "scenarioNotes": {
+      "vehicle": [
+        "how a car’s shape affects its **aerodynamic drag**",
+        "testing two rear body shapes at 80 km/h and checking which reduces drag while leaving enough **passenger headroom**"
+      ]
+    },
     "department": "ME",
     "synopsis": "https://www.polyu.edu.hk/me/-/media/department/me/content/study/subject-list/fluid-mechanics.pdf?hash=5DC8D106DB1F5785B02B1910CE8BA4C9&rev=1f4124d951b54fa683b3c9d75a6ec402&sc_lang=en#page=1",
     "topics": {
@@ -69,7 +120,12 @@ window.PolyUCourses = {
   },
   "AAE4112": {
     "title": "Satellite System Engineering and Design",
-    "rationale": "Trace how a CubeSat’s **subsystems** work together to power its camera, store a photo and send it to Earth.",
+    "scenarioNotes": {
+      "cubesat": [
+        "how a satellite’s **subsystems** work together to capture, store and transmit an image",
+        "scheduling a lake photo and choosing a **ground contact window** to send that image to Earth"
+      ]
+    },
     "department": "AAE",
     "synopsis": "https://www.polyu.edu.hk/aae/-/media/department/aae/publication/subject-list---2025/sdf_aae4112_satellite-system-engineering-and-design_20251216.pdf?hash=0B4BB6BD2B584E99E613C0F53A6ABDC1&rev=0d39b184c05a451b95dadd1f9d578d78#page=1",
     "topics": {
@@ -78,7 +134,12 @@ window.PolyUCourses = {
   },
   "EIE3333": {
     "title": "Data and Computer Communications",
-    "rationale": "See how a car’s dashboard uses the **arrival time** of each **CAN frame** to flag an outdated wheel-speed reading.",
+    "scenarioNotes": {
+      "vehicle": [
+        "how a receiver uses **frame timing** to tell whether a reading is up to date",
+        "stopping the **wheel-speed messages** and timing how long the dashboard takes to flag the last reading as stale"
+      ]
+    },
     "department": "EEE",
     "synopsis": "https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/subject-syllabi/eee-subject-syllabi/2025-11-ee-eie/eie3333_sdf_2025.pdf?hash=EF35D9D1A6D2571DFEB397E1BD87BF4A&rev=20047b79da10438cb70b887ab2f88dc3#page=1",
     "topics": {
@@ -87,7 +148,12 @@ window.PolyUCourses = {
   },
   "COMP1010": {
     "title": "Computational Thinking and Problem Solving",
-    "rationale": "Use **program design** to turn a vehicle test into a sequence of steps you can edit and run again.",
+    "scenarioNotes": {
+      "vehicle": [
+        "how to break a test into instructions and put them in the right **sequence**",
+        "building and running a test that sets a slope, drives the car and then reads its **wheel speed**"
+      ]
+    },
     "department": "COMP",
     "synopsis": "https://www.polyu.edu.hk/comp/docdrive/ug/subject/COMP1010.pdf#page=1",
     "topics": {
@@ -96,7 +162,16 @@ window.PolyUCourses = {
   },
   "ME32002": {
     "title": "Engineering Design Fundamentals",
-    "rationale": "Use **design requirements** to choose a resistor that limits LED current or a vehicle layout that meets a performance target.",
+    "scenarioNotes": {
+      "circuit": [
+        "how to use a **design requirement** to select a component",
+        "choosing a standard resistor and checking that it keeps the LED current within **8–12 mA**"
+      ],
+      "vehicle": [
+        "how **assembly order** affects access to parts during installation",
+        "trying to install the power module before and after closing the **access cover** to see which order leaves enough room"
+      ]
+    },
     "department": "ME",
     "synopsis": "https://www.polyu.edu.hk/me/-/media/department/me/content/study/subject-list/engineering-design-fundamentals.pdf?hash=C7DF94A31A421706F8AF5DCF1C31279E&rev=8dd36c32c438407096ce0b343a192377&sc_lang=en#page=1",
     "topics": {

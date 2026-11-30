@@ -148,34 +148,119 @@
   }
   function indexPage(host) {
     const grid = host.querySelector('.cc-grid');
-    const countLabel = host.querySelector('.cc-count');
-    const rationale = host.querySelector('.cc-rationale');
+    const countLabel = host.querySelector('output');
     const cards = [...document.querySelectorAll('[data-scenario-card]')];
     const buttons = new Map();
+    let openNote = null;
+
+    function positionNote() {
+      if (!openNote) return;
+      const {card, panel, toggle} = openNote;
+      const bounds = card.getBoundingClientRect();
+      const viewport = document.documentElement;
+      const margin = 12;
+      const width = panel.offsetWidth, height = panel.offsetHeight;
+      const center = bounds.left + bounds.width / 2;
+      const left = Math.max(margin, Math.min(center - width / 2, viewport.clientWidth - width - margin));
+      const above = !toggle.offsetHeight && bounds.top >= height + margin;
+      let top = bounds.top - height;
+      if (!above) {
+        const anchor = toggle.offsetHeight ? toggle.getBoundingClientRect().bottom : bounds.top;
+        top = Math.max(margin, Math.min(anchor + 6, viewport.clientHeight - height - margin));
+      }
+      // Keep an off-screen card's note with the card as the page scrolls.
+      if (bounds.bottom <= 0 || bounds.top >= viewport.clientHeight) top = bounds.top;
+      panel.style.left = (left - bounds.left - card.clientLeft) + 'px';
+      panel.style.top = (top - bounds.top - card.clientTop) + 'px';
+      panel.style.setProperty('--note-tip-x', (center - left) + 'px');
+      panel.classList.toggle('cc-note-above',above);
+    }
+
+    function showNote(next) {
+      if (next?.toggle.hidden) next = null;
+      if (openNote === next) return;
+      if (openNote) {
+        openNote.panel.hidden = true;
+        openNote.toggle.setAttribute('aria-expanded','false');
+      }
+      openNote = next;
+      if (next) {
+        next.panel.hidden = false;
+        next.toggle.setAttribute('aria-expanded','true');
+        positionNote();
+      }
+    }
+    window.addEventListener('resize',positionNote);
+    window.addEventListener('scroll',positionNote,{passive:true});
+
+    const notes = cards.map(card => {
+      const launch = card.querySelector('.launch');
+      launch.dataset.base = launch.getAttribute('href');
+      const panel = el('div',null,'cc-scenario-note');
+      panel.id = 'subject-note-' + card.dataset.scenarioCard;
+      panel.setAttribute('role','tooltip');
+      panel.hidden = true;
+      const toggle = button('Subject notes',() => showNote(openNote === note ? null : note));
+      toggle.className = 'cc-note-toggle';
+      toggle.setAttribute('aria-controls',panel.id);
+      toggle.setAttribute('aria-expanded','false');
+      card.append(toggle,panel);
+      const note = {card, launch, panel, toggle};
+      card.addEventListener('pointerenter',event => {
+        if (event.pointerType !== 'touch') showNote(note);
+      });
+      card.addEventListener('pointerleave',event => {
+        if (event.pointerType !== 'touch' && openNote === note && !launch.matches(':focus-visible')) showNote(null);
+      });
+      launch.addEventListener('focus',() => {
+        if (launch.matches(':focus-visible')) showNote(note);
+      });
+      card.addEventListener('focusout',event => {
+        if (openNote === note && !card.contains(event.relatedTarget)) showNote(null);
+      });
+      return note;
+    });
+    document.addEventListener('keydown',event => {
+      if (event.key === 'Escape') showNote(null);
+    });
+    document.addEventListener('pointerdown',event => {
+      if (openNote && !openNote.card.contains(event.target)) showNote(null);
+    });
+
     function select(code) {
+      showNote(null);
       rememberCourse(code);
       for (const [id,b] of buttons) b.setAttribute('aria-pressed',String(id===code));
       let count = 0;
-      for (const card of cards) {
-        const tasks = catalog[card.dataset.scenarioCard];
-        const matches = tasks.filter(t=>t.uses.some(([id])=>id===code));
-        card.hidden = Boolean(code && !matches.length);
+      for (const {card, launch, panel, toggle} of notes) {
+        const scene = card.dataset.scenarioCard;
+        card.hidden = Boolean(code && !catalog[scene].some(task=>task.uses.some(([id])=>id===code)));
         if (!card.hidden) count++;
-        const launch = card.querySelector('.launch');
         launch.href=withCourse(launch.dataset.base,code).href;
+        const note = courses[code]?.scenarioNotes?.[scene];
+        toggle.hidden = !note || card.hidden;
+        panel.replaceChildren();
+        if (toggle.hidden) {
+          launch.removeAttribute('aria-describedby');
+          continue;
+        }
+        const title = card.querySelector('h2').textContent;
+        const [concept, activity] = note;
+        for (const [lead, name, detail] of [
+          ['In ', code, `, you will learn ${concept}.`],
+          ['You will apply this in ', title, ` by ${activity}.`]
+        ]) {
+          const line = el('p');
+          line.append(lead, el('b',name), ...detail.split('**').map((part, index) => index % 2 ? el('strong',part) : part));
+          panel.append(line);
+        }
+        launch.setAttribute('aria-describedby',panel.id);
+        toggle.setAttribute('aria-label','Subject notes for ' + code + ' in ' + title);
       }
       const scenarioCount = count + (count === 1 ? ' scenario' : ' scenarios');
       countLabel.textContent = code
         ? scenarioCount + ' for ' + code
         : Object.keys(courses).length + ' subjects · ' + scenarioCount;
-      const sentence = courses[code]?.rationale || '';
-      rationale.hidden = !sentence;
-      rationale.replaceChildren(...sentence.split('**').map((part, index) =>
-        index % 2 ? el('strong', part) : part));
-    }
-    for (const card of cards) {
-      const link=card.querySelector('.launch');
-      link.dataset.base=link.getAttribute('href');
     }
     const all=host.querySelector('.cc-all');
     all.onclick=()=>select('');
@@ -248,7 +333,7 @@
         if (panel.parentElement===moduleSlot && panel.dataset.experiment===active.key) return;
         const rows=topicGrid(active.uses,true);
         panel.dataset.experiment=active.key;
-        panel.replaceChildren(el('h3','Subjects and topics'),rows);
+        panel.replaceChildren(el('h3','Related subjects and topics'),rows);
         moduleSlot.append(panel);
         return;
       }
@@ -266,7 +351,7 @@
           return;
         }
       }
-      panel.replaceChildren(el('h3','Subjects and topics'),topicRows(active,sceneCourse));
+      panel.replaceChildren(el('h3','Related subjects and topics'),topicRows(active,sceneCourse));
       if (vehicle) host.append(panel);
       else document.querySelector(active.target)?.after(panel);
     }
@@ -277,7 +362,7 @@
         sceneCourse='';
         rememberCourse('');
       }
-      summary.textContent='Subjects in this scenario ('+codes.size+')';
+      summary.textContent='Related subjects in this scenario ('+codes.size+')';
       for(const [code,card] of courseButtons) {
         card.hidden=!codes.has(code);
         card.querySelector('button').setAttribute('aria-pressed',String(code===sceneCourse));

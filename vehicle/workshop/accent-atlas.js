@@ -20,7 +20,25 @@ window.MotorPowertrainAtlas = (() => {
   const sourceName={ice:'ice',hev:'mhev',bev:'bev'};
   const aliases={skin:'body',cas:'body',frontaxle:'chassis',rearaxle:'chassis',front2:'chassis',reararms:'chassis',steering:'chassis',frontwheelL:'chassis',frontwheelR:'chassis',rearwheelL:'chassis',rearwheelR:'chassis',powertrain:'motor',controller:'motor'};
   function taskId(id,type){return ({body:type==='bev'?'cas':'skin',chassis:type==='bev'?'front2':'frontaxle',motor:'powertrain'})[id]||id}
-  const asset=file=>window.AccentEmbedded?.[file]||'accent/'+file;
+  const assetRoot=new URL('accent/',document.currentScript?.src||document.baseURI);
+  const asset=file=>window.AccentEmbedded?.[file]||new URL(file,assetRoot).href;
+  function loadAsset(loader,file){
+    if(location.protocol!=='file:'||window.AccentEmbedded?.[file])return loader.loadAsync(asset(file));
+    // A double-clicked page can load adjacent classic scripts, but cannot fetch adjacent GLBs or HDRs.
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=new URL('offline/'+file+'.js',assetRoot).href;
+      script.onload=()=>{
+        script.remove();
+        const uri=window.AccentEmbedded?.[file];
+        if(!uri){reject(new Error('离线资源缺少数据：'+file));return}
+        delete window.AccentEmbedded[file];
+        resolve(uri);
+      };
+      script.onerror=()=>{script.remove();reject(new Error('无法打开离线资源：'+file))};
+      document.head.append(script);
+    }).then(uri=>loader.loadAsync(uri));
+  }
   const url='https://github.com/QOULMPEFA/accent-explorer/tree/43792936abc963c16405cc8614e983a7fa05ed9b';
   window.MotorPowertrainModelData=Object.entries(sourceName).map(([type,file])=>({id:type,label:'Hirochi Accent · '+({hev:'48 V 轻混',ice:'燃油',bev:'纯电'})[type],assumption:'按源模型几何分组。爆炸位移为教学展示。',credit:'Hirochi Accent · mxmxrr；交互模型来自 Accent Explorer。',rights:'原资源要求取得许可后方可重新发布。',links:[['参考模型与资源说明',url]],notice:'DO NOT REUPLOAD WITHOUT PERMISSION!'}));
   function describe(mesh){
@@ -47,8 +65,7 @@ window.MotorPowertrainAtlas = (() => {
   }
   function load(type){
     if(!cache.has(type)){
-      const url=asset(sourceName[type]+'.glb');
-      cache.set(type,new T.GLTFLoader().loadAsync(url).then(({scene,animations})=>{
+      cache.set(type,loadAsset(new T.GLTFLoader(),sourceName[type]+'.glb').then(({scene,animations})=>{
         scene.updateMatrixWorld(true);const meshes=[];
         scene.traverse(n=>{if(n.isMesh){const part=describe(n);if(part)meshes.push({mesh:n,...part})}});
         return {meshes,scene,clip:animations.find(clip=>clip.name==='Explode')};
@@ -137,7 +154,7 @@ window.MotorPowertrainAtlas = (() => {
     const root=new T.Group();scene.add(root);
     scene.add(new T.HemisphereLight(0xfff7ef,0x809698,1.5));
     const sun=new T.DirectionalLight(0xffeedb,2.8);sun.position.set(3,8,4);scene.add(sun);
-    environment??=new T.HDRLoader().loadAsync(asset('studio.hdr')).then(tex=>{tex.mapping=T.EquirectangularReflectionMapping;return tex}).catch(()=>null);
+    environment??=loadAsset(new T.HDRLoader(),'studio.hdr').then(tex=>{tex.mapping=T.EquirectangularReflectionMapping;return tex}).catch(()=>null);
     environment.then(tex=>{if(alive&&tex){scene.environment=tex;draw()}});
     function draw(){
       if(!alive)return;
@@ -307,7 +324,13 @@ window.MotorPowertrainAtlas = (() => {
       load(next).then(model=>{if(closed||stamp!==serial)return;items=model.meshes;
         top.view?.populateWhole(model,+top.slider.value/100);top.view?.select(selected);
         top.status.textContent=top.view?'点选标注或模型 · 拖动旋转 · 滚轮缩放':'WebGL 不可用，显示参考渲染。';detail();
-      }).catch(()=>{if(stamp===serial&&!closed){top.status.textContent='模型加载失败，请刷新重试。';top.img.hidden=false}});
+      }).catch(error=>{
+        if(stamp!==serial||closed)return;
+        console.error('无法打开整车拆解模型',sourceName[next],error);
+        top.status.textContent='无法打开交互模型，已显示本车型参考图。';
+        top.img.hidden=false;
+        if(local)local.status.textContent='此车型的部件拆解暂不可用。';
+      });
       choose(next==='hev'?'isg':next==='bev'?'motor':'engine');
     }
     setType(type);

@@ -14,12 +14,24 @@
 .cc-filter header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;border:0}
 .cc-filter h2{margin:0;font-size:16px}
 .cc-filter .cc-all{flex:none}
-.cc-filter output{display:flex;align-items:baseline;gap:4px 14px}
-.cc-count{flex:none}
-.cc-rationale{padding-inline-start:14px;border-inline-start:1px solid var(--line);color:var(--ink);font-size:14px;line-height:1.5}
-.cc-rationale strong{color:#176b63;font-weight:650}
-.cc-rationale strong:nth-of-type(2){color:var(--deep)}
-.cc-rationale strong:nth-of-type(3){color:#8a4e18}
+.card:has(>.cc-scenario-note:not([hidden])){overflow:visible;z-index:3}
+.card .image-link{border-radius:11px 11px 0 0}
+.cc-scenario-note{
+  position:absolute;z-index:1;width:min(32rem,calc(100vw - 24px));
+  padding:15px 18px;border:1px solid #d9d4e9;border-radius:10px;
+  background:#fff;box-shadow:0 5px 20px #27293924;color:var(--ink);
+  font-size:15px;line-height:1.5;
+}
+.cc-note-above::after{content:"";position:absolute;top:100%;left:var(--note-tip-x);width:9px;height:9px;background:#fff;border:solid #d9d4e9;border-width:0 1px 1px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.cc-scenario-note p{margin:0}
+.cc-scenario-note p+p{margin-top:8px}
+.cc-scenario-note strong{color:#176b63;font-weight:650}
+.cc-scenario-note p+p strong{color:var(--deep)}
+.cc-note-toggle{display:none}
+@media(hover:none),(any-pointer:coarse){
+  .cc-note-toggle:not([hidden]){position:absolute;z-index:2;inset:8px 8px auto auto;display:block;padding:6px 10px;border:1px solid #d9d4e9;border-radius:6px;background:#fff;color:var(--deep);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .cc-note-toggle:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+}
 .cc-filter button,.cc-tasks button{font:inherit;cursor:pointer;border:1px solid #d4d8e3;border-radius:6px;background:#fff;color:#35374b;padding:6px 10px}
 .cc-grid{
   --course-gap:8px;
@@ -73,8 +85,6 @@
 #road-curriculum>.cc-current{margin-block:10px;padding-inline:0}
 @media(max-width:600px){
   .cc-filter{padding-inline:12px}
-  .cc-filter output{flex-direction:column}
-  .cc-rationale{border:0;padding:0}
   .cc-grid{grid-auto-columns:12rem}
   .cc-grid button{padding-inline:10px}
 }

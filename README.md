@@ -12,7 +12,7 @@
 | [点亮第一盏 LED](https://preke.github.io/scenarios-learning-hub/circuit/) | 在虚拟面包板上搭建串联回路，观察 LED 极性和限流电阻怎样影响电流。 | 中文，约 20 分钟 |
 | [从零设计并制造一辆车](vehicle/workshop/index.html) | 在整车图下方选型、装配并验证样车，比较模型预测与模拟试车数据。 | 中文，分任务学习 |
 
-首页列出 10 门 PolyU 科目，选择科目即可筛选相关场景。进入场景后，在默认展开的「Subjects in this scenario」中选择科目，再点击活动名称即可跳到相应实验。「Subjects and topics」列出当前活动用到的科目与主题。点击「Subject introduction」打开理大官方科目介绍 PDF，点击主题名称可跳到大纲中对应的页面。各场景右上角可返回主页。科目与活动的对应关系维护在 `common/curriculum.js`。
+首页列出 10 门 PolyU 科目，选择科目即可筛选相关场景。进入场景后，在默认展开的「Related subjects in this scenario」中选择科目，再点击活动名称即可跳到相应实验。「Related subjects and topics」列出当前活动用到的科目与主题。点击「Subject introduction」打开理大官方科目介绍 PDF，点击主题名称可跳到大纲中对应的页面。各场景右上角可返回主页。科目与活动的对应关系维护在 `common/curriculum.js`。
 
 ## 在线发布
 
