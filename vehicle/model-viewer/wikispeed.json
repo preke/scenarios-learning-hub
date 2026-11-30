@@ -1,0 +1,56 @@
+{
+  "title": "WikiSpeed SGT01 · 模块化底盘",
+  "subtitle": "燃油原型车 · 来自设计团队公开的 STEP 装配文件",
+  "whole": {
+    "name": "整套底盘",
+    "text": "观察车架和同一侧的前后两个轮端。将总成分开，再沿着减振器下端找到车轮与车架的连接。原图只装有一侧轮端，未收录外部车身和发动机本体。"
+  },
+  "view": { "yaw": 0.52, "pitch": 0.47 },
+  "groups": [
+    {
+      "name": "车架与底板",
+      "color": "#648d91",
+      "text": "两条纵向边梁、横梁和底板形成底盘的承载结构。找到悬架连接处，再追踪轮端载荷如何传到车架。",
+      "delta": [0, 0, 0]
+    },
+    {
+      "name": "前后吸能结构",
+      "color": "#dd9252",
+      "text": "前部框架与尾端小梁分别连接在车架两端。对比两端外形，找出它们与主车架的连接面。",
+      "styles": [{ "delta": [-420, 0, 0] }, { "delta": [400, 0, 0] }]
+    },
+    {
+      "name": "座舱框架",
+      "color": "#7294b3",
+      "text": "座舱框架与车身上部安装架布置在主车架内外。沿管架观察座舱所占空间与后方发动机托架的边界。",
+      "delta": [0, 475, 0]
+    },
+    {
+      "name": "发动机托架",
+      "color": "#da785f",
+      "text": "后部矩形管焊接框架给动力总成提供安装空间。比较它与座舱管架的尺度和连接位置；这一版 CAD 只公开了托架。",
+      "delta": [220, 340, 40]
+    },
+    {
+      "name": "车轮",
+      "color": "#5b7581",
+      "text": "轮胎包住轮辋，轮辋通过轮毂连接轮端。拉开车轮后，试着找到其内侧的制动盘。",
+      "delta": [0, 15, -505],
+      "styles": [{ "color": "#aab9c2" }, { "color": "#384953" }]
+    },
+    {
+      "name": "悬架与转向",
+      "color": "#8b79a5",
+      "text": "轮端有转向节、下摆臂、拉杆和弹簧减振器。单独查看，沿零件形状区分支撑车身、导向车轮、传递转向力的构件。",
+      "delta": [0, 110, -125]
+    },
+    {
+      "name": "制动系统",
+      "color": "#c5894d",
+      "text": "制动盘和卡钳在轮端，踏板、助力器和总泵在前部。转动车架，从空间位置区分驾驶员输入端和制动力输出端。",
+      "styles": [{ "delta": [0, 45, -280] }, { "delta": [-165, 140, 40] }]
+    }
+  ],
+  "attribution": "原设计由 Team WIKISPEED 公开，Matt Maier 发布于 Open Source Ecology。<a href=\"https://wiki.opensourceecology.org/wiki/File:Wikispeed_SGT01_Assembled.stp\" target=\"_blank\" rel=\"noopener\">原始 STEP</a> · <a href=\"https://wiki.opensourceecology.org/wiki/Wikispeed_SGT01\" target=\"_blank\" rel=\"noopener\">总成与零件目录</a> · <a href=\"https://wiki.opensourceecology.org/wiki/Copyright\" target=\"_blank\" rel=\"noopener\">来源授权</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"license noopener\">模型及其改编 CC BY-SA 4.0</a>。",
+  "notes": "此教学版将原始 STEP 曲面转换为三角网格，简化焊缝和部分紧固件，按教学用途分组、着色并添加分解位移。分解方向用于观察，不代表维修拆卸次序。"
+}

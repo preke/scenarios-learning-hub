@@ -1,0 +1,33 @@
+[data-xp-feedback]:empty,[data-xp-feedback][hidden]{display:none}
+.trial-diagnostic {
+  --fault-ink:#8a3125;
+  --fault-border:#d59a88;
+  --fault-paper:#fff4ef;
+  display:flex;
+  gap:.75rem;
+  padding:.9rem 1rem;
+  margin-block:.7rem;
+  background:var(--fault-paper);
+  border:1px solid var(--fault-border);
+  border-left:4px solid var(--fault-ink);
+  border-radius:7px;
+  color:#442e2a;
+}
+.trial-diagnostic[data-severity=warning] {
+  --fault-ink:#775119;
+  --fault-border:#d1b37f;
+  --fault-paper:#fff9ed;
+}
+.trial-diag-mark {
+  flex:none;display:grid;place-items:center;width:1.4rem;height:1.4rem;
+  background:var(--fault-ink);color:white;border-radius:50%;font-weight:bold;font-size:.85rem;
+}
+.trial-diagnostic h4 {color:var(--fault-ink);font-size:1rem;line-height:1.45}
+.trial-diagnostic p {margin:.25rem 0 0;font-size:.89rem;line-height:1.55}
+.trial-diag-actions {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.trial-diag-actions button {
+  color:var(--fault-ink);background:white;border:1px solid var(--fault-border);
+  border-radius:5px;padding:.34rem .65rem;font-size:.85rem;font-weight:650;
+}
+.trial-diag-actions button:hover {border-color:var(--fault-ink);box-shadow:0 1px 3px #2222}
+.trial-diagnostic .trial-diag-history {font-size:.81rem;color:#655952}

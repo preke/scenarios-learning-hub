@@ -1,0 +1,20 @@
+.motor-build-view { position: relative; isolation: isolate; width:100%; height:100%; min-height:inherit; overflow:hidden; background-color:#edf3f3; background-image: radial-gradient(ellipse 48% 14% at 50% 76%, #9cb0ad50, transparent 90%), radial-gradient(ellipse at 43% 22%,#fbfdfbe6,transparent 76%), radial-gradient(#bac9c9 0.85px,transparent 1px); background-size:auto,auto,15px 15px }
+.mbv-stage,.mbv-spots{position:absolute;inset:0}
+.mbv-stage>canvas,.mbv-stage>svg{width:100%;height:100%;display:block;touch-action:none}
+.mbv-stage:focus-within{outline:2px solid #228978;outline-offset:-3px}
+.mbv-spots{pointer-events:none}
+.mbv-spot{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);min-width:24px;width:24px;height:24px;padding:0!important;border:0!important;border-radius:50%;background:transparent!important;pointer-events:auto;cursor:pointer;z-index:1}
+.mbv-spot::before{content:"";width:8px;height:8px;box-sizing:content-box;border:1.5px solid white;border-radius:50%;background:#fff9;box-shadow:0 0 0 1px #365c61,0 1px 4px #164b4c61}
+.mbv-spot[data-installed=true]::before{background:#378a76;box-shadow:0 0 0 1px #316959}
+.mbv-spot[data-selected=true],.mbv-spot:hover,.mbv-spot:focus-visible,.mbv-spot[data-hover=true]{z-index:3}
+.mbv-spot[data-selected=true]::before,.mbv-spot:focus-visible::before,.mbv-spot:hover::before,.mbv-spot[data-hover=true]::before{background:#145f55;box-shadow:0 0 0 3px #57ad9685}
+.mbv-label{pointer-events:none;display:none;position:absolute;left:18px;bottom:14px;padding:3px 8px;border-radius:5px;background:#174e48;color:white;white-space:nowrap;font:600 12px/1.5 var(--sans,sans-serif);box-shadow:0 2px 8px #254c4b22}
+.mbv-label::before{content:"";position:absolute;left:-5px;bottom:0;width:6px;height:1.4px;transform-origin:right;transform:rotate(-36deg);background:#336d61}
+.mbv-pin-left .mbv-label{left:auto;right:18px}
+.mbv-pin-left .mbv-label::before{left:auto;right:-5px;transform:rotate(36deg);transform-origin:left}
+.mbv-spot[data-selected=true] .mbv-label,.mbv-spot:hover .mbv-label,.mbv-spot:focus-visible .mbv-label,.mbv-spot[data-hover=true] .mbv-label{display:block}
+.mbv-controls{position:absolute;z-index:4;right:12px;top:12px;display:flex;gap:2px;padding:3px;border-radius:8px;border:1px solid #789b983e;background:#fffffff2}
+.mbv-controls button{display:grid;place-items:center;width:29px;height:28px;min-width:0;padding:0;border-radius:4px;background:transparent;color:#42615b;font:500 19px/1 var(--sans,sans-serif)}
+.mbv-controls button:hover,.mbv-controls button:focus-visible{background:#e7f1ed;color:#195548}
+.mbv-guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.mbv-guides path{fill:none;stroke:#557e79;stroke-width:1;stroke-dasharray:3 5;opacity:.5}

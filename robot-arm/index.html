@@ -416,6 +416,9 @@
 #tool-controls .btn{font-size:10px}
 
 </style>
+<link rel="stylesheet" href="../common/curriculum.css">
+<script defer src="../common/curriculum.js"></script>
+<script defer src="../common/curriculum-ui.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
@@ -424,8 +427,9 @@
 <a class="skip-link" href="#main">Skip to learning content</a>
 <header class="header">
 <a class="brand" href="../index.html" aria-label="Scenarios Learning Hub home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">Scenarios<small>Learning Hub</small></span></a>
-<nav class="header-nav" aria-label="Main navigation"><a class="nav-current" href="../index.html">Explore scenarios</a><button data-open="method-dialog">How it works</button><a href="#partners">Industry connections</a></nav>
+<nav class="header-nav" aria-label="Main navigation"><button data-open="method-dialog">How it works</button><a href="#partners">Industry connections</a></nav>
 
+<a class="hub-home" href="../index.html" aria-label="Scenarios Learning Hub home">Hub home</a>
 </header>
 <div class="shell">
 <aside class="sidebar" aria-label="Scenario navigation">
@@ -449,6 +453,7 @@ Final prompt: Use case: stylized-concept. Asset type: a quiet background illustr
 <div class="mission-entry"><button class="btn btn-primary" id="start-learning"><svg class="icon"><use href="#i-play"/></svg><span>Start learning</span></button></div>
 </div>
 </section>
+<div lang="zh-CN" data-curriculum="robot-arm" data-hub="../index.html"></div>
 <section id="lab" aria-label="Interactive robot arm lab">
 <div class="lesson-guide" id="lesson-guide"><nav class="journey-steps" aria-label="Your learning route"><button data-stage="1"><span>1</span>Explore the arm</button><button data-stage="2"><span>2</span>Test one joint</button><button data-stage="3"><span>3</span>Plan the pick</button></nav><div class="guide-current"><p id="guide-instruction">Select a part to see how it works.</p><button class="btn btn-soft" id="guide-next">Next: test a joint</button></div></div>
 <div class="workbench">

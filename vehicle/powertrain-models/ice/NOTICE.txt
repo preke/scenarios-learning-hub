@@ -1,0 +1,34 @@
+2010 Toyota Yaris sedan, detailed finite element model v2.g
+National Crash Analysis Center (NCAC), The George Washington University. 2010 Toyota Yaris detailed FE model v2.g. Distributed by NHTSA.
+
+Source status: Public domain, as described for the NCAC vehicle series in NHTSA report DOT HS 812 051A, section 3.3.1 and Table 3-6 (2010 Toyota Yaris). There is no separate CC0 or Creative Commons license in the source archive.
+https://downloads.regulations.gov/NHTSA-2017-0069-0170/attachment_1.pdf
+
+依据为 NCAC 团队报告 DOT HS 812 051A §3.3.1、表 3-6。v2.g 原始文件的 SHA-256 为 9eb0bda9a3299a6d07d2f19f8291e05cc7bb5b05d62c718897adc0ce9619f400。原作者请求在出版物中致谢 NCAC。遇到带其他版本号的 Yaris 模型时应核对其来源。
+https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Yaris.tar.gz
+
+资料目录：https://www.nhtsa.gov/crash-simulation-vehicle-models
+
+教学改编保留 664 个具名源零件，按 12 个总成整理，生成 365,499 个有效三角面。各零件保留原装配位置。教学改编包括中文命名、分组、显示材质及爆炸动画。MIT 许可适用于上述新增教学内容。
+
+MIT License
+
+Copyright (c) 2026 MotorLab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

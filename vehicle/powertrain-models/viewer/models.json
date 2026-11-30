@@ -1,0 +1,164 @@
+[
+  {
+    "id": "ice",
+    "file": "../ice/model.glb",
+    "label": "2010 Toyota Yaris 燃油轿车",
+    "description": "以 2010 款 Yaris 三厢轿车为例。汽油在发动机内燃烧，经变速器和半轴驱动前轮。合拢后可沿车身追踪从前置发动机至尾部消声器的排气管路。",
+    "assumption": "教学处理：碰撞分析用有限元表面按装配功能整理。来源中的发动机与变速器共用一个外形。颜色和展开距离用于辨认部件。",
+    "credit": "原始模型：乔治·华盛顿大学国家碰撞分析中心（NCAC），由 NHTSA 分发。教学分组、显示材质与展开动画：MotorLab。",
+    "rights": "NCAC 报告 DOT HS 812 051A §3.3.1 和表 3-6 将本车型列入公有领域 NCAC 模型。新增教学内容与查看器采用 MIT 许可。",
+    "links": [
+      [
+        "NHTSA 车辆模型库",
+        "https://www.nhtsa.gov/crash-simulation-vehicle-models"
+      ],
+      [
+        "Yaris v2.g 原始文件",
+        "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Yaris.tar.gz"
+      ],
+      [
+        "原始几何权利说明 · §3.3.1 / 表 3-6",
+        "https://downloads.regulations.gov/NHTSA-2017-0069-0170/attachment_1.pdf"
+      ],
+      [
+        "美国能源部 · 动力架构原理",
+        "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work"
+      ]
+    ],
+    "camera": [
+      0.45,
+      0.47
+    ],
+    "expectedGroups": [
+      "skin",
+      "frame",
+      "engine",
+      "tank",
+      "exhaust",
+      "cooling",
+      "frontaxle",
+      "rearaxle",
+      "frontwheelL",
+      "frontwheelR",
+      "rearwheelL",
+      "rearwheelR"
+    ],
+    "provenanceTerms": [
+      "Yaris",
+      "National Crash Analysis Center",
+      "9eb0bda9a3299a6d07d2f19f8291e05cc7bb5b05d62c718897adc0ce9619f400"
+    ],
+    "noticeFields": [
+      "originalRights",
+      "adaptationLicenseText"
+    ]
+  },
+  {
+    "id": "hybrid",
+    "file": "../hybrid/model.glb",
+    "label": "P4 分轴混动教学样车",
+    "description": "以 2010 款 Yaris 燃油车几何为底车。发动机经变速器驱动前轴，电池经逆变器向后轴电机供电。两条驱动力路径在轮胎与路面处共同作用。",
+    "assumption": "教学设定：采用非插电式 P4 混动布局。后电驱、动力电池、逆变器及线路由教学团队按安装空间设计。此样车为本课程的原创建模方案。",
+    "credit": "底车几何：乔治·华盛顿大学国家碰撞分析中心（NCAC），由 NHTSA 分发。后电驱几何、整车布置与分组：IHERD 教学改编。",
+    "rights": "底车采用原 NCAC 公有领域模型。教学新建的混动部件与查看器采用 MIT，点击下方可阅读声明。",
+    "links": [
+      [
+        "NHTSA 车辆模型库",
+        "https://www.nhtsa.gov/crash-simulation-vehicle-models"
+      ],
+      [
+        "Yaris v2.g 原始文件",
+        "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/Yaris.tar.gz"
+      ],
+      [
+        "原始几何权利说明 · §3.3.1 / 表 3-6",
+        "https://downloads.regulations.gov/NHTSA-2017-0069-0170/attachment_1.pdf"
+      ],
+      [
+        "美国能源部 · 动力架构原理",
+        "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work"
+      ],
+      [
+        "Schaeffler · P4 电驱桥位置",
+        "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/brochure/downloads_1/48_Volt_fact_sheet_xxl_de_en.pdf"
+      ]
+    ],
+    "camera": [
+      0.45,
+      0.47
+    ],
+    "expectedGroups": [
+      "skin",
+      "frame",
+      "engine",
+      "tank",
+      "exhaust",
+      "cooling",
+      "frontaxle",
+      "rearaxle",
+      "frontwheelL",
+      "frontwheelR",
+      "rearwheelL",
+      "rearwheelR",
+      "traction",
+      "inverter",
+      "edrive"
+    ],
+    "provenanceTerms": [
+      "Yaris",
+      "NCAC",
+      "P4"
+    ],
+    "noticeFields": [
+      "licenseText"
+    ]
+  },
+  {
+    "id": "bev",
+    "file": "../bev/model.glb",
+    "label": "Open Motors TABBY 3 纯电平台",
+    "description": "根据 TABBY 3 / e.DIT 的工程 CAD 装配显示。动力电池和电机控制器向电机供能，电驱动总成将扭矩传到驱动轮。合拢后可查看电池包与车架的位置关系。",
+    "assumption": "教学处理：整车覆盖面、空间车架和动力总成取自同一套公开 CAD；模型按原装配坐标网格化，颜色及展开方向由教学团队设置。",
+    "credit": "原始 CAD：Open Motors（2021），v.0.1-alpha。教学网格、分组与展开动画：MotorLab。",
+    "rights": "Open Motors 原始 CAD 以及 MotorLab / IHERD 新增内容采用 MIT 许可。公开使用和再分发时请保留版权与许可全文。",
+    "links": [
+      [
+        "Open Motors 原始 CAD 发行",
+        "https://github.com/OpenSourceEV/EVplatforms/releases/tag/v.0.1-alpha"
+      ],
+      [
+        "项目 MIT 许可",
+        "https://github.com/OpenSourceEV/EVplatforms/blob/c5e5cea285f26c5fc6cfde30e078c84dd45ad9d3/LICENSE"
+      ],
+      [
+        "美国能源部 · 动力架构原理",
+        "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work"
+      ]
+    ],
+    "camera": [
+      0.45,
+      0.47
+    ],
+    "expectedGroups": [
+      "cas",
+      "frame",
+      "steering",
+      "front2",
+      "reararms",
+      "battery",
+      "powertrain",
+      "controller",
+      "frontwheelL",
+      "frontwheelR",
+      "rearwheelL",
+      "rearwheelR"
+    ],
+    "provenanceTerms": [
+      "Open Motors",
+      "OpenSourceEV/EVplatforms"
+    ],
+    "noticeFields": [
+      "licenseText"
+    ]
+  }
+]

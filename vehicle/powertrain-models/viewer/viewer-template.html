@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整车爆炸图 · 燃油、混动与纯电</title>
+<style>html,body{margin:0;min-height:100%;background:#edf3f3}</style>
+</head>
+<body>
+<div id="powertrain-atlas"></div>
+<script>__MODELS_SCRIPT__</script>
+<script>__VIEWER_SCRIPT__</script>
+<script>
+(() => {
+  const fromFragment = () => location.hash.slice(1);
+  const viewer = window.MotorPowertrainAtlas.mount(document.getElementById('powertrain-atlas'), {
+    type: fromFragment(),
+    onTypeChange(type) {
+      try { history.replaceState(null, '', '#' + type); }
+      catch { location.hash = type; }
+    }
+  });
+  window.addEventListener('hashchange', () => viewer.setType(fromFragment()));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="在同一辆虚拟样车上装配总成、拖放试验模块、调整工况并观察结果，再比较试制与验收记录。">
+  <title>Motor Lab · 如何从零设计并制造一辆车？</title>
+  <link rel="stylesheet" href="../common/site.css">
+  <link rel="stylesheet" href="vehicle.css">
+  <link rel="stylesheet" href="activities.css">
+  <link rel="stylesheet" href="assembly-atlas.css">
+  <link rel="stylesheet" href="investigation.css">
+  <link rel="stylesheet" href="course-workbench.css">
+  <link rel="stylesheet" href="project-studio.css">
+  <link rel="stylesheet" href="build-view.css">
+  <link rel="stylesheet" href="build-studio.css">
+  <link rel="stylesheet" href="experiment-bench.css">
+  <link rel="stylesheet" href="trial-visual.css">
+  <link rel="stylesheet" href="trial-feedback.css">
+  <link rel="stylesheet" href="trial-compare.css">
+  <link rel="stylesheet" href="process-lab.css">
+  <link rel="stylesheet" href="tutor-panel.css">
+  <script defer src="../common/icons.js"></script>
+  <script defer src="../common/three.min.js"></script>
+  <script defer src="vehicle-model.js"></script>
+  <script defer src="vehicle-fallback.js"></script>
+  <script defer src="activities.js"></script>
+  <script defer src="assembly-atlas-art.js"></script>
+  <script defer src="assembly-atlas-parts.js"></script>
+  <script defer src="assembly-atlas.js"></script>
+  <script defer src="exploration-lab.js"></script>
+  <script defer src="../common/curriculum.js"></script>
+  <script defer src="learning-notes.js"></script>
+  <script defer src="course-map.js"></script>
+  <script defer src="course-workbench.js"></script>
+  <script defer src="project-model.js"></script>
+  <script defer src="workbench-drag.js"></script>
+  <script defer src="process-lab.js"></script>
+  <script defer src="project-studio.js"></script>
+  <script defer src="build-state.js"></script>
+  <script defer src="build-view.js"></script>
+  <script defer src="powertrain-models/viewer/models-data.js"></script>
+  <script defer src="powertrain-models/viewer/viewer.js"></script>
+  <script defer src="build-studio.js"></script>
+  <script defer src="experiment-engine.js"></script>
+  <script defer src="trial-timeline.js"></script>
+  <script defer src="trial-visual.js"></script>
+  <script defer src="trial-feedback.js"></script>
+  <script defer src="trial-compare.js"></script>
+  <script defer src="experiment-bench.js"></script>
+  <script defer src="tutor-context.js"></script>
+  <script defer src="vehicle.js"></script>
+  <script defer src="tutor-guide.js"></script>
+  <script defer src="tutor-panel.js"></script>
+  <link rel="stylesheet" href="../common/curriculum.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到课程内容</a>
+<header class="topbar"><div class="top-inner">
+  <a class="wordmark" href="../index.html"><span class="brand-mark"><i data-icon="route"></i></span><b lang="en">Motor Lab</b><span class="brand-cn">汽车工程实验室</span></a>
+  <a class="progress-btn" id="project-progress" href="#project" title="查看这辆样车的工程进度"><span class="progress-ring" id="progress-ring"></span><span>已交付</span><b id="progress-count" aria-live="polite">0 / 6</b></a>
+<a class="hub-home" href="../index.html" aria-label="返回场景学习中心主页">返回主页</a>
+</div></header>
+<main id="main" tabindex="-1">
+  <noscript>请启用 JavaScript 以操作整车爆炸图和车辆实验。<a href="../index.html">返回场景目录</a></noscript>
+  <div class="meta-row"><a class="catalog-link" href="../index.html"><i data-icon="back"></i>场景目录</a><span class="meta-sep"></span><span>车辆工程</span><span class="meta-sep"></span><span id="workspace-crumb">样车工作台</span><a id="build-return" class="catalog-link" hidden href="#build">回到所选总成</a></div>
+  <section id="build-view" aria-label="整车搭建工作台"></section>
+  <section id="project-view" aria-label="整车原型项目" hidden></section>
+  <div id="task-view" hidden>
+    <div class="bench-back-row"><a id="project-return" href="#project">返回整车项目</a></div>
+    <nav class="steps" id="stage-nav" aria-label="可选专项实验"></nav>
+    <section id="explore" aria-labelledby="explore-title">
+      <div class="question-row"><h2 id="explore-title" tabindex="-1">一辆车是怎样动起来的？</h2></div>
+      <p class="question-context" id="explore-intro">换一种动力，哪些总成会变？选两辆车并排拆看，或改一组齿轮试试轮端表现。</p>
+      <div class="atlas-tools"><div class="atlas-modes" role="group" aria-label="选择探索方向"><button type="button" id="atlas-mode" aria-pressed="true">拆解与对照</button><button type="button" id="gearing-mode" aria-pressed="false">比较减速比</button><button type="button" id="path-mode" aria-pressed="false">追踪动力</button></div>
+        <div class="type-switch" id="type-switch" role="group" aria-label="选择整车类型"></div></div>
+      <div id="explore-course-slot"><section id="course-workbench" aria-label="当前工程问题用到的知识"></section></div>
+      <section id="gearing-workspace" aria-label="减速比实验台" hidden></section>
+      <section id="assembly-atlas" aria-label="整车与总成爆炸图">
+        <div class="atlas-layout">
+          <div class="atlas-plate">
+            <div class="atlas-heading"><h3 id="atlas-title" tabindex="-1">整车爆炸图</h3><button class="text-btn" id="atlas-back" hidden><i data-icon="back"></i>返回整车</button></div>
+            <div id="atlas-figure" class="atlas-figure"></div>
+            <div class="atlas-caption"><span id="atlas-caption"></span><div id="atlas-spread-control"><label for="atlas-spread">展开程度</label><input id="atlas-spread" type="range" min="0" max="100" value="90"><output id="atlas-percent" for="atlas-spread">90%</output></div></div>
+          </div>
+          <aside class="atlas-side"><h3>这辆车有哪些总成？</h3><div id="atlas-system-list" class="atlas-system-list" role="group" aria-label="打开总成爆炸图"></div>
+            <div id="atlas-observation" aria-live="polite"><h4 id="atlas-question"></h4><p id="atlas-note"></p><div id="atlas-courses"></div></div>
+          </aside>
+        </div>
+        <div class="atlas-case"><div><h4 id="atlas-case-title"></h4><p id="atlas-case-note"></p></div><div id="atlas-case-links"></div></div>
+        <details class="atlas-original" id="atlas-original"><summary id="atlas-original-name">预览车型原图</summary><figure id="atlas-original-figure"></figure></details>
+      </section>
+      <div id="path-workspace" hidden>
+      <div class="vehicle-workbench">
+        <section class="drawing-panel" aria-label="教学车辆爆炸图">
+          <div class="drawing-head"><h3 id="model-title">纯电动力总成</h3></div>
+          <div class="drawing-area"><div id="car-mount" aria-label="车辆结构模型"></div><span id="drawing-tip" class="drawing-tip">拖动旋转 · 滚轮缩放</span><button id="reset-model" class="view-tool" title="复位视角" aria-label="复位视角"><i data-icon="reset"></i></button></div>
+          <div class="drawing-controls"><label for="explode"><i data-icon="layers"></i>爆炸拆解</label><input id="explode" type="range" min="0" max="100" value="62" aria-label="爆炸拆解程度"><output id="explode-value" for="explode">62%</output><button id="flow" aria-pressed="false"><i data-icon="route"></i>动力路径</button></div>
+          <div class="branch-options" id="branch-options" hidden><span>观察动力支路</span><button data-branch="electric">电驱</button><button data-branch="fuel">燃油驱动</button></div>
+        </section>
+        <aside class="components"><h3><i data-icon="layers"></i>部件图鉴</h3><div id="part-list" class="part-list" role="group" aria-label="选择部件"></div>
+          <div class="component-detail" aria-live="polite"><h4 id="part-name"></h4><p id="part-intro"></p><div class="handoff"><span id="handoff-label"></span><strong id="handoff-text"></strong></div></div>
+          <details id="coach" class="coach"><summary><i data-icon="spark"></i><span>部件观察提示</span><i data-icon="down"></i></summary><p id="coach-q"></p><button class="text-btn" id="hint-toggle" aria-expanded="false">看观察提示</button><p id="coach-answer" hidden></p></details>
+        </aside>
+      </div>
+      <section class="path-question" aria-labelledby="path-title"><div class="path-head"><div><h3 id="path-title">把动力送到驱动轮</h3><p id="path-intro"></p></div><span id="path-score"></span></div>
+        <div id="chain-tray" class="chain-tray" aria-label="已选择的动力路径"></div>
+        <div id="chain-pool" class="chain-pool" role="group" aria-label="可选择的部件"></div>
+        <div class="path-actions"><button class="action-btn" id="chain-check">检查路径</button><button class="outline-btn" id="chain-undo">退回一步</button><button class="text-btn" id="chain-next" hidden></button></div>
+        <p id="path-feedback" class="path-feedback" role="status"></p>
+      </section>
+      </div>
+    </section>
+    <section id="activity-view" hidden><div id="activity-brief"></div><div id="activity-course-slot"></div><div id="activity-mount"></div></section>
+  </div>
+</main>
+<footer class="page-footer"><span>Motor Lab · 汽车工程实验室</span><a href="../index.html">返回场景目录</a></footer>
+</body></html>

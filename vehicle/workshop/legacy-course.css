@@ -1,0 +1,68 @@
+/* Shared with the original engineering workbenches. */
+svg.defs{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.lc{--ink:#243a40;--muted:#536c71;--edge:#d6dfde;--purple-deep:#57458e;--purple:#6d58a4;--wash:#f1eef8;color:var(--ink);min-width:0;background:#fff;border:1px solid var(--edge);border-radius:13px}
+.lc h2,.lc h3,.lc h4{line-height:1.4}
+.lc [hidden]{display:none!important}
+.lc svg:not([width]):not([viewBox]){max-width:100%}
+.lc i[data-icon]{display:inline-flex;flex:none;font-style:normal}
+.lc i[data-icon]>svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.lc-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(14px,2.4vw,26px) 12px}
+.lc-head h2,.lc-head p{margin:0}.lc-head h2{font-size:23px;letter-spacing:-.035em;color:#163c37}.lc-head p{color:var(--muted);font-size:13px;margin-top:4px}
+.lc-nav{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding:0 clamp(14px,2.4vw,26px) 12px}
+.lc-tab,.lc-button{font:inherit;font-size:13px;cursor:pointer;line-height:1.4;border:1px solid #cfdad6;background:#fff;color:#274f48;border-radius:6px;padding:6px 10px}
+.lc-tab[aria-pressed=true],.lc-button[aria-pressed=true]{background:#e2f0eb;border-color:#8ab4a7;color:#135c50;font-weight:700}
+.lc-tab:hover,.lc-button:hover:not(:disabled){border-color:#8fa89f}.lc-button:disabled{opacity:.5;cursor:default}.lc-primary{background:#1a6a5c;color:white;border-color:#1a6a5c}
+.lc-content{padding:16px clamp(12px,2.4vw,26px) 22px}
+.lc .text-btn,.lc .outline-btn,.lc .action-btn{font:inherit;font-size:13px;cursor:pointer;line-height:1.4;border-radius:6px;padding:6px 11px;font-weight:600}
+.lc .text-btn{background:none;border:none;color:#59438d}.lc .outline-btn{background:white;border:1px solid var(--edge);color:#275958}.lc .action-btn{background:#1b6258;border:1px solid #1b6258;color:white}
+.lc-handoff{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#f1f6f3;border:1px solid #d6e3dc;border-radius:8px;padding:10px 13px}
+.lc-handoff strong{font-size:14px}.lc-handoff p{font-size:12px;margin:3px 0 0;color:var(--muted)}
+.lc-car-note{display:block;margin:5px 0;color:var(--muted)}
+.lc .ps-field [disabled]{opacity:.5;cursor:default}
+.lc-content .ps-work-heading{margin-top:0;padding-top:16px}
+.lc .ps-rail{margin:10px 0}.lc-content .ps-rail,.lc-content .ps-rail a{min-width:0}.lc .ps-rail a{gap:4px}.lc .ps-rail-icon{flex-basis:24px}
+.lc .ps-dossier{align-self:start}
+.lc-course{margin-bottom:12px}.lc-course:empty{display:none}.lc-project .lc-course{margin-bottom:0}
+.lc-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0}
+.lc-path h3,.lc-compare-head h3{font-size:17px;margin:0 0 8px}
+.lc-chain{display:flex;align-items:center;gap:8px;min-height:44px;flex-wrap:wrap;padding:8px 12px;background:#f3f7f5;border:1px solid #d5e0db;border-radius:6px;font-size:13px}
+.lc-chain strong{color:#214e47}.lc-arrow{color:#6e7973}.lc-path-feedback{display:block;color:#3c5e54;font-size:14px;line-height:1.6}
+.lc-compare-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:9px}
+.lc-compare-head label{font-size:13px}.lc-compare-head select{border:1px solid #c9d9d1;border-radius:5px;background:white;padding:5px;font:inherit}
+.lc-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lc-compare-card{border:1px solid #d6dfdb;border-radius:8px;overflow:hidden;min-width:0}
+.lc-compare-card h4,.lc-compare-info{margin:0;padding:6px 10px}.lc-compare-info{font-size:12px;line-height:1.5;color:#4e6359}
+@media(max-width:1150px){.lt-docked .lc .ps-rail{grid-template-columns:repeat(3,minmax(0,1fr))}.lt-docked .lc .ps-layout{grid-template-columns:minmax(0,1fr)}.lt-docked .lc-compare-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.lc .ps-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.lc .ps-layout,.lc-compare-grid{grid-template-columns:minmax(0,1fr)}}
+.lc-grade-evidence{border-top:1px solid #d4e1da;padding-top:9px;margin-top:9px}
+.lc-part-evidence{border-top:1px solid #d4e1da;padding-top:9px;margin-top:9px}
+.lc-part-evidence summary{cursor:pointer;color:#285952;font-weight:650;font-size:13px}
+.lc .lc-evidence-list{margin:8px 0 0;padding:0;list-style:none}
+.lc-evidence-list>li{padding:8px 0;border-top:1px solid #e1e8e5}
+.lc-evidence-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.lc-evidence-row strong{font-size:13px}
+.lc-evidence-row>span,.lc-evidence-list small{font-size:11px}
+.lc-bench-pass{color:#1b6650}.lc-bench-review{color:#895b28}
+.lc-evidence-list small{display:block;color:#586f68;line-height:1.5}
+.lc-evidence-link{font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;color:#34665e;background:none;border:0;padding:4px 0;cursor:pointer}
+
+.lc-part-applications{padding:12px;border:1px solid #d1e3db;border-radius:7px;margin:8px 0}.lc-part-applications h4{font-size:14px;margin:0 0 5px}.lc-part-applications button{margin:3px 6px 3px 0;font-size:13px}
+
+.lc-head{padding-block:16px 12px;border-bottom:1px solid var(--edge)}
+.lc-content{display:flex;flex-direction:column;gap:0;padding-top:12px}
+.lc-content>[data-lc-main]{margin-bottom:12px;min-width:0}
+.lc-disclosure{min-width:0;border-top:1px solid var(--edge);background:white}
+.lc-disclosure>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:13px;font-weight:650;color:#355a52;padding:10px 1px;line-height:1.45}
+.lc-disclosure>summary::-webkit-details-marker{display:none}
+.lc-disclosure>summary::after{content:"";width:7px;height:7px;border:solid #6b817a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-left:auto;margin-right:3px}
+.lc-disclosure[open]>summary::after{transform:rotate(225deg)}
+.lc-disclosure[open]{padding-bottom:10px}
+.lc-content>.lc-foreground[open],.lc-project .lc-dossier-panel.lc-foreground[open]{order:-1}
+.lc-modes .lc-nav{padding:0;border:0}
+.lc-project .ps-layout{display:flex;flex-direction:column;gap:10px}
+.lc-project .ps-decision,.lc-project .lc-dossier-panel{align-self:stretch}
+.lc-project .ps-decision{border:0;padding:0}
+.lc-project .ps-dossier{width:100%}
+.lc-project .lc-model-notes{margin-top:12px}
+.lc-project .lc-model-notes dl{margin:0}
+.lc-content>[data-lc-main]:has(.ps-studio){margin-bottom:0}

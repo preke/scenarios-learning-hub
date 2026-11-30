@@ -10,6 +10,9 @@
 | [CubeSat 的首次对地观测](https://preke.github.io/scenarios-learning-hub/cubesat/) | 拆看卫星组件，比较日照与地影中的电量，安排拍摄与数据下传。 | 中文，约 25 分钟 |
 | [用望远镜寻找空间碎片](https://preke.github.io/scenarios-learning-hub/telescope/) | 拆看地面望远镜，记录长短曝光，再从三帧模拟星图中判读移动候选体。 | 中文，约 20 分钟 |
 | [点亮第一盏 LED](https://preke.github.io/scenarios-learning-hub/circuit/) | 在虚拟面包板上搭建串联回路，观察 LED 极性和限流电阻怎样影响电流。 | 中文，约 20 分钟 |
+| [从零设计并制造一辆车](vehicle/workshop/index.html) | 在整车图下方选型、装配并验证样车，比较模型预测与模拟试车数据。 | 中文，分任务学习 |
+
+首页列出 10 门 PolyU 课程，选择课程即可筛选相关场景。每个场景的「这个场景用到哪些课程？」默认展开，选择课程可以定位到相关模块。Motor Lab 在工作台顶部列出「本实验关联课程」。点击课程名称打开 PolyU 单科大纲，点击英文主题打开对应的主题页。各场景右上角可返回主页。课程与模块的对应关系维护在 `common/curriculum.js`。
 
 ## 在线发布
 

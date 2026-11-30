@@ -1,0 +1,295 @@
+// PolyU course summaries and the approved topic locations within each syllabus.
+window.PolyUCourses = {
+  "AP10006": {
+    "title": "Physics II",
+    "department": "PM",
+    "synopsis": "https://www.polyu.edu.hk/pm/-/media/department/pm/content/study/bsc-physics-x-aida-ie-subject-list/ap10006-physics-ii_2016.pdf?rev=2ab0a994d9aa4adfac2bef26c0ff0679&hash=E285449D13F68AE7C6A5A1D76E5F28CC#page=1",
+    "topics": {
+      "Waves and optics": "page=1",
+      "Electromagnetism": "page=1"
+    }
+  },
+  "ME42013": {
+    "title": "Robot Mechanisms and Motion",
+    "department": "ME",
+    "synopsis": "https://www.polyu.edu.hk/me/-/media/department/me/content/study/subject-list/me42013robot-mechanisms-and-motion20250515-cleancopy.pdf?hash=D7733A7E402BE21DCA27BA40404B6D86&rev=3b08fef2004641c9b658f987a528d77d#page=1",
+    "topics": {
+      "Introduction to Mechanisms and Kinematics": "page=1",
+      "Gears and gear train": "page=2",
+      "Mechanics of Rigid Bodies": "page=1",
+      "Analytical Force and Balancing": "page=2"
+    }
+  },
+  "EIE2110": {
+    "title": "Basic Circuit Analysis and Electronics",
+    "department": "EEE",
+    "synopsis": "https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/subject-syllabi/eee-subject-syllabi/2025-11-ee-eie/eie2110_sdf_2025.pdf?hash=D8F3587DA6599038898674175CB14FAF&rev=4b1ece63b9a0470f969b219b72434a8d#page=1",
+    "topics": {
+      "Load Line Analysis and Diode Circuits": "page=1",
+      "DC Circuits": "page=1"
+    }
+  },
+  "ISE204": {
+    "title": "Instrumentation and Product Testing",
+    "department": "ISE",
+    "synopsis": "https://www.polyu.edu.hk/ise/-/media/department/ise/content/study/current-student/programme-related-info/subject-syllabi/ise204.doc?hash=D24C3CC836E68392BA5B2306C4D9A506&rev=3111719905ad4061a6c10e1d773ce1cf",
+    "topicSource": "https://www.polyu.edu.hk/ise/-/media/department/ise/content/study/current-student/programme-related-info/programme-document/45498-prd-2020.pdf?hash=9B81FDF2BDB3149368D460A248BEEB64&rev=681e43fdcc134ef2907c5ac512bb15fa",
+    "topics": {
+      "Characteristics of Instrumentation Measurement Systems": "page=59",
+      "Product Testing": "page=60",
+      "Fundamentals of an Instrumentation Measurement System": "page=59",
+      "Calibration of instruments and Error Analysis": "page=60"
+    }
+  },
+  "AP40013": {
+    "title": "Energy Conversion and Storage with Machine Learning",
+    "department": "PM",
+    "synopsis": "https://www.polyu.edu.hk/pm/-/media/department/pm/content/study/bsc-physics-x-aida-ie-subject-list/ap40013_energy-conversion-and-storage-with-machine-learning_ar140.pdf?rev=225be37c9c654909a8976cb00a486c73&hash=22CD1CBF4762367E1D1351622503EF24#page=1",
+    "topics": {
+      "Materials for Energy Conversion and Storage": "page=1"
+    }
+  },
+  "ME34004": {
+    "title": "Fluid Mechanics",
+    "department": "ME",
+    "synopsis": "https://www.polyu.edu.hk/me/-/media/department/me/content/study/subject-list/fluid-mechanics.pdf?hash=5DC8D106DB1F5785B02B1910CE8BA4C9&rev=1f4124d951b54fa683b3c9d75a6ec402&sc_lang=en#page=1",
+    "topics": {
+      "Fluid Statics": "page=1",
+      "Internal Flow": "page=1",
+      "External Flow": "page=2",
+      "General Description & Equations of Motion of Fluid Flow": "page=1"
+    }
+  },
+  "AAE4112": {
+    "title": "Satellite System Engineering and Design",
+    "department": "AAE",
+    "synopsis": "https://www.polyu.edu.hk/aae/-/media/department/aae/publication/subject-list---2025/sdf_aae4112_satellite-system-engineering-and-design_20251216.pdf?hash=0B4BB6BD2B584E99E613C0F53A6ABDC1&rev=0d39b184c05a451b95dadd1f9d578d78#page=1",
+    "topics": {
+      "Satellite subsystems": "page=1"
+    }
+  },
+  "EIE3333": {
+    "title": "Data and Computer Communications",
+    "department": "EEE",
+    "synopsis": "https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/subject-syllabi/eee-subject-syllabi/2025-11-ee-eie/eie3333_sdf_2025.pdf?hash=EF35D9D1A6D2571DFEB397E1BD87BF4A&rev=20047b79da10438cb70b887ab2f88dc3#page=1",
+    "topics": {
+      "Digital Transmission and Protocols in Data Link Layer": "page=1"
+    }
+  },
+  "COMP1010": {
+    "title": "Computational Thinking and Problem Solving",
+    "department": "COMP",
+    "synopsis": "https://www.polyu.edu.hk/comp/docdrive/ug/subject/COMP1010.pdf#page=2",
+    "topics": {
+      "Program Design": "page=2"
+    }
+  },
+  "ME32002": {
+    "title": "Engineering Design Fundamentals",
+    "department": "ME",
+    "synopsis": "https://www.polyu.edu.hk/me/-/media/department/me/content/study/subject-list/engineering-design-fundamentals.pdf?hash=C7DF94A31A421706F8AF5DCF1C31279E&rev=8dd36c32c438407096ce0b343a192377&sc_lang=en#page=1",
+    "topics": {
+      "Types of Design Problems": "page=1",
+      "Design for X": "page=1",
+      "Overview of Design Process": "page=1"
+    }
+  }
+};
+window.polyuCourseLabel = code => {
+  const course = window.PolyUCourses[code];
+  return course ? code + ' · ' + course.title + ' (' + course.department + ')' : '';
+};
+
+// Each use links a course and an official topic to the operation taught here.
+window.HubCurriculum = {
+  "robot-arm": [
+    {key: "1", title: "辨认关节与参考坐标系", target: "#lesson-guide", uses: [
+      ["ME42013","Introduction to Mechanisms and Kinematics","旋转关节与相邻连杆"]
+    ]},
+    {key: "2", title: "改变一个关节，观察末端位姿", target: "#experiment", uses: [
+      ["ME42013","Introduction to Mechanisms and Kinematics","固定其余关节，记录一个关节转动后工具位置或朝向的变化。"]
+    ]},
+    {key: "3", title: "编排抓取与放置动作", target: "#tasks", uses: []}
+  ],
+  "cubesat": [
+    {key: "explore", title: "定位成像、供电与数传组件", target: "#exploration", uses: [
+      ["AAE4112","Satellite subsystems","沿整星结构辨认供电、相机与通信组件，说明拍摄和下传分别依赖哪些设备。"]
+    ]},
+    {key: "experiment", title: "比较日照与地影中的电量", target: "#lesson", uses: [
+      ["AP40013","Materials for Energy Conversion and Storage","入射角与光伏输出"],
+      ["AAE4112","Satellite subsystems","电源分系统维持相机供电"]
+    ]},
+    {key: "plan", title: "安排成像、存储与过站下传", target: "#lesson", uses: [
+      ["AAE4112","Satellite subsystems","姿控、数据存储与通信的分工"]
+    ]}
+  ],
+  "telescope": [
+    {key: "explore", title: "追踪从镜筒到相机的光路", target: "#explore", uses: [
+      ["AP10006","Waves and optics","定位镜筒与科学相机，说明两者在成像过程中的分工。"]
+    ]},
+    {key: "experiment", title: "对照长短曝光的移动光迹", target: "#exposure-lab", uses: [
+      ["ISE204","Characteristics of Instrumentation Measurement Systems","曝光时间与运动拖迹"]
+    ]},
+    {key: "readout", title: "从三帧星图识别移动目标", target: "#readout", uses: []}
+  ],
+  "circuit": [
+    {key: "0", title: "辨认电源、限流电阻和 LED", target: "#inspect-panel", uses: [
+      ["EIE2110","Load Line Analysis and Diode Circuits","辨认 LED 极性和正向压降"]
+    ]},
+    {key: "1", title: "接通 LED 串联回路", target: "#wiring-panel", uses: [
+      ["EIE2110","DC Circuits","连接电源、电阻与 LED，验证回路的连通性。"],
+      ["EIE2110","Load Line Analysis and Diode Circuits","接反后的导通判断"]
+    ]},
+    {key: "2", title: "选择限流电阻并检验工作电流", target: "#measure-panel", uses: [
+      ["AP10006","Electromagnetism","欧姆定律"],
+      ["EIE2110","DC Circuits","串联回路的电压与电流"],
+      ["ISE204","Product Testing","对照模拟电流与工作范围"],
+      ["ME32002","Types of Design Problems","按电流要求选择标准阻值"]
+    ]}
+  ],
+  "vehicle": [
+    {key: "systems?unit=drive", title: "匹配坡起和巡航的动力与传动", uses: [
+      ["ME42013","Gears and gear train","更换齿组，比较坡起牵引余量与高挡车速上限。"]
+    ]},
+    {key: "systems?unit=spring", title: "比较空载与满载的悬架响应", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","载荷位置与前后轴分荷"],
+      ["ISE204","Product Testing","比较两种路面激励下的响应"]
+    ]},
+    {key: "systems?unit=brake", title: "匹配干湿路面的制动力分配", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","前后轴受力与载荷转移"],
+      ["ISE204","Product Testing","比较干湿路面的制动表现"]
+    ]},
+    {key: "systems?unit=fuel", cars: ["ice","hev"], title: "低油量坡道供油与泵送", uses: [
+      ["ME34004","Fluid Statics","坡道液面与取油口浸没"],
+      ["ME34004","Internal Flow","管路改变后的供油流量趋势"]
+    ]},
+    {key: "systems?unit=battery", cars: ["bev"], title: "持续爬坡时电池还能供多少功率？", uses: [
+      ["EIE2110","DC Circuits","负载电压与需求电流"]
+    ]},
+    {key: "systems?unit=door", title: "车门试装与换批检验", uses: [
+      ["ISE204","Product Testing","换批比较漏检"],
+      ["ME32002","Design for X","装配定位与公差"]
+    ]},
+    {key: "systems?unit=aero", title: "车身与风阻 · 用外形兼顾后排空间与巡航功率", uses: [
+      ["ME34004","External Flow","车身外形与气动阻力"],
+      ["ISE204","Product Testing","同风速下的原车与改型对照"]
+    ]},
+    {key: "systems?unit=can", title: "轮速与 CAN 通信 · 从传感器到仪表", uses: [
+      ["EIE3333","Digital Transmission and Protocols in Data Link Layer","读取轮速报文和到达时间"],
+      ["ISE204","Fundamentals of an Instrumentation Measurement System","跟踪传感器、ECU 与仪表读数"]
+    ]},
+    {key: "parts?part=skin", cars: ["ice","hev"], title: "车身覆盖件与车门 · 配平车门上下端间隙", uses: []},
+    {key: "parts?part=frame", cars: ["ice","hev","bev"], title: "车身骨架 · 分配车架支座反力", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","车身骨架 · 分配车架支座反力"]
+    ]},
+    {key: "parts?part=engine", cars: ["ice","hev"], title: "发动机与变速器 · 匹配转速与轴端转矩", uses: [
+      ["ME42013","Gears and gear train","比较两个速比下的目标机端转速与轴端转矩。"]
+    ]},
+    {key: "parts?part=tank", cars: ["ice","hev"], title: "燃油箱 · 油箱装进底盘后，储油空间够吗？", uses: [
+      ["ME34004","Fluid Statics","对应同页低油量坡道试验的取油口浸没"]
+    ]},
+    {key: "parts?part=exhaust", cars: ["ice","hev"], title: "排气系统 · 匹配排气管径与地板间距", uses: [
+      ["ME34004","Internal Flow","管径变化与局部压降"]
+    ]},
+    {key: "parts?part=frontaxle", cars: ["ice","hev"], title: "前悬架与制动 · 保留前轮压缩行程", uses: []},
+    {key: "parts?part=rearaxle", cars: ["ice","hev"], title: "后悬架与制动 · 设置后轮制动转矩", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","后悬架与制动 · 设置后轮制动转矩"]
+    ]},
+    {key: "parts?part=frontwheelL", cars: ["ice","hev","bev"], title: "左前车轮 · 标定左前轮滚动半径", uses: [
+      ["ISE204","Calibration of instruments and Error Analysis","调节左前轮有效滚动半径，运行十圈量距对照。"]
+    ]},
+    {key: "parts?part=frontwheelR", cars: ["ice","hev","bev"], title: "右前车轮 · 校准右前轮速脉冲换算", uses: [
+      ["ISE204","Calibration of instruments and Error Analysis","调整右前轮读数通道的每转脉冲数，运行测量，比较换算车速与滚筒速度。"],
+      ["ISE204","Fundamentals of an Instrumentation Measurement System","从脉冲到速度读数"]
+    ]},
+    {key: "parts?part=rearwheelL", cars: ["ice","hev","bev"], title: "左后车轮 · 测试左后轮附着余量", uses: []},
+    {key: "parts?part=rearwheelR", cars: ["ice","hev","bev"], title: "右后车轮 · 配平右后轮旋转不平衡", uses: [
+      ["ME42013","Analytical Force and Balancing","右后车轮 · 配平右后轮旋转不平衡"]
+    ]},
+    {key: "parts?part=battery48", cars: ["hev"], title: "48 V 电池包 · 一次助力会用掉多少电量？", uses: []},
+    {key: "parts?part=isg", cars: ["hev"], title: "皮带式启动发电机 · 皮带能把多少功率送到曲轴？", uses: [
+      ["EIE2110","DC Circuits","48 V 母线侧的功率与电流"]
+    ]},
+    {key: "parts?part=cas", cars: ["bev"], title: "车身外覆盖面 · 检查轮拱运动包络", uses: []},
+    {key: "parts?part=steering", cars: ["bev"], title: "转向操纵机构 · 校准内外轮转向角", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","由内轮和外轮分别反推转弯半径，比较瞬心位置。"]
+    ]},
+    {key: "parts?part=front2", cars: ["bev"], title: "前悬架与制动 · 保留前轮压缩行程", uses: []},
+    {key: "parts?part=reararms", cars: ["bev"], title: "后桥与悬架 · 设置后轮制动转矩", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","后桥与悬架 · 设置后轮制动转矩"]
+    ]},
+    {key: "parts?part=battery", cars: ["bev"], title: "动力电池包 · 匹配纯电电池串并联", uses: [
+      ["EIE2110","DC Circuits","保持并联支路数，改变串联数并读出母线电压。"]
+    ]},
+    {key: "parts?part=powertrain", cars: ["bev"], title: "电驱动总成 · 匹配纯电驱动工作点", uses: [
+      ["ME42013","Gears and gear train","电驱动总成 · 匹配纯电驱动工作点"]
+    ]},
+    {key: "parts?part=controller", cars: ["bev"], title: "电机控制器 · 标定电机控制器转矩估计", uses: [
+      ["ISE204","Calibration of instruments and Error Analysis","调节电流到转矩的增益与零偏，运行双点标定。先对零，再检查 50 A 负载点。"]
+    ]},
+    {key: "parts?part=cooling", cars: ["ice","hev","bev"], title: "散热器与风扇 · 核对散热器空气侧带热量", uses: [
+      ["ME34004","General Description & Equations of Motion of Fluid Flow","用进风面积和风速求空气质量流量"]
+    ]},
+    {key: "grade?pane=assist", cars: ["hev"], title: "满载坡道 · 48 V 助力与回收", uses: [
+      ["ISE204","Product Testing","同工况比较有无助力的结果"]
+    ]},
+    {key: "road", title: "试车检验坡道与巡航车速", uses: [
+      ["ISE204","Product Testing","引用试车曲线读数作判断"],
+      ["ME42013","Gears and gear train","变更速比后复测"]
+    ]},
+    {key: "grade", title: "验证满载样车的坡道牵引余量", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","坡向受力平衡"],
+      ["ISE204","Product Testing","改变载荷或路况复测"]
+    ]},
+    {key: "project?step=manufacture", title: "选择制造路线并检验首件", uses: [
+      ["ISE204","Product Testing","选择首件检测方法"],
+      ["ME32002","Design for X","安装基准与孔距公差"]
+    ]},
+    {key: "assembly", title: "按安装依赖装配样车", uses: [
+      ["ME32002","Design for X","前置总成与安装可达性"]
+    ]},
+    {key: "systems?unit=vehicle", title: "将已验收子系统装车联试", uses: [
+      ["ISE204","Product Testing","不同载荷下的系统联试"]
+    ]},
+    {key: "project?step=requirements", title: "定义整车指标", uses: [
+      ["ME32002","Overview of Design Process","定义整车指标"]
+    ]},
+    {key: "project?step=architecture", title: "确定整车架构", uses: [
+      ["ME32002","Types of Design Problems","匹配车型与架构配置"]
+    ]},
+    {key: "project?step=systems", title: "设计关键系统", uses: [
+      ["ME42013","Gears and gear train","传动比选择"]
+    ]},
+    {key: "project?step=assembly", title: "装配与调试样车", uses: [
+      ["ISE204","Calibration of instruments and Error Analysis","轮速接口的参考转数与回读"],
+      ["ME32002","Design for X","合盖顺序与安装通道"]
+    ]},
+    {key: "project?step=acceptance", title: "试验与验收整车", uses: [
+      ["ISE204","Product Testing","按已设规格核对整车结果"]
+    ]},
+    {key: "experiment", title: "模块组合试验台", uses: [
+      ["ISE204","Calibration of instruments and Error Analysis","轮速标定支路"],
+      ["ISE204","Product Testing","自定试验步骤并复跑"],
+      ["COMP1010","Program Design","组合、执行与修改参数化动作"]
+    ]},
+    {key: "project?mode=path", title: "动力路径", uses: []},
+    {key: "project?mode=compare", title: "动力构型对照", uses: []},
+    {key: "project?mode=gearing-lab", title: "减速比选型", uses: [
+      ["ME42013","Gears and gear train","减速比选型"]
+    ]},
+    {key: "project?mode=design", title: "底盘选型", uses: [
+      ["ME42013","Mechanics of Rigid Bodies","轴距、转角与转弯半径"]
+    ]},
+    {key: "project?mode=validate", title: "转弯半径验收", uses: [
+      ["ISE204","Product Testing","转弯半径验收"]
+    ]},
+    {key: "project?mode=upgrade", title: "自动泊车专项", uses: [
+      ["ISE204","Fundamentals of an Instrumentation Measurement System","泊车感知与反馈"],
+      ["ISE204","Product Testing","按不同入口限值作出判断"]
+    ]}
+  ]
+};
+window.vehicleTaskCourseNames = key => {
+  const task = window.HubCurriculum.vehicle.find(entry => entry.key === key);
+  return [...new Set(task?.uses.map(use => use[0]))].map(window.polyuCourseLabel).join('、');
+};

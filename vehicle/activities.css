@@ -1,0 +1,77 @@
+.va {
+  --va-ink: var(--ink, #19233b);
+  --va-copy: var(--muted, #53637a);
+  --va-line: var(--edge, #dce1e9);
+  --va-accent: var(--purple-deep, #5140ad);
+  --va-soft: var(--wash, #efedff);
+  color: var(--va-ink);
+  max-width: 1160px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.va *, .va *::before, .va *::after { box-sizing: border-box; }
+.va .va-heading { margin: 0 0 1.45rem; }
+.va h2, .va h3, .va p, .va figure, .va dl, .va dd { margin: 0; }
+.va .va-heading h2 { font-size: clamp(1.45rem, 2.45vw, 2rem); font-weight: 750; line-height: 1.35; letter-spacing: -.025em; }
+.va .va-heading p { max-width: 75ch; margin-top: .4rem; color: var(--va-copy); }
+.va h3 { font-size: 1.08rem; line-height: 1.45; color: var(--va-ink); }
+.va .va-layout, .va .va-labs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 1.7rem); align-items: start; }
+.va .va-labs { align-items: stretch; }
+.va .va-panel, .va .va-figure { min-width: 0; background: white; border: 1px solid var(--va-line); border-radius: 13px; }
+.va .va-panel { padding: clamp(1.05rem, 2vw, 1.5rem); }
+.va .va-panel > * + * { margin-top: .9rem; }
+.va .va-panel > p { color: var(--va-copy); font-size: .94rem; }
+.va .va-figure { overflow: hidden; }
+.va .va-figure-head, .va .va-figure figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem .8rem; padding: .8rem 1rem; }
+.va .va-figure-head span, .va .va-figure figcaption { color: var(--va-copy); font-size: .77rem; }
+.va .va-figure > svg { display: block; width: 100%; height: clamp(160px, 21vw, 270px); background: #edf4f2; }
+.va .va-figure figcaption { justify-content: flex-start; }
+.va .va-key { display: inline-flex; align-items: center; gap: .38rem; white-space: nowrap; }
+.va .va-key::before { content: ''; width: 19px; height: 0; border-top: 3px solid #14776c; }
+.va .va-key-limit::before { border-top: 2px dashed #bf7833; }
+.va .va-key-other::before { border-top: 2px dashed #80918e; }
+.va .va-caption { color: var(--va-copy); font-size: .83rem; margin-top: .65rem; }
+.va .va-choices { display: grid; gap: .5rem; }
+.va .va-choice, .va .va-switch button { appearance: none; font: inherit; color: var(--va-ink); border: 1px solid var(--va-line); background: #fff; border-radius: 8px; cursor: pointer; }
+.va .va-choice { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem 1rem; position: relative; padding: .65rem 1rem; text-align: left; }
+.va .va-choice strong, .va .va-choice span { grid-column: 1; }
+.va .va-choice span { font-size: .83rem; color: var(--va-copy); }
+.va .va-choice::after { content: ''; grid-column: 2; grid-row: 1 / 3; width: 14px; height: 14px; border: 1px solid #8ca39b; border-radius: 50%; }
+.va .va-choice[aria-pressed=true], .va .va-switch button[aria-pressed=true] { color: var(--va-accent); border-color: var(--va-accent); background: var(--va-soft); }
+.va .va-choice[aria-pressed=true]::after { border: 4px solid var(--va-accent); background: white; }
+.va .va-metrics { display: grid; grid-template-columns: 1fr 1fr; padding: .65rem 0; border-top: 1px solid var(--va-line); border-bottom: 1px solid var(--va-line); }
+.va .va-metrics > div + div { border-left: 1px solid var(--va-line); padding-left: 1.1rem; }
+.va .va-metrics dt { color: var(--va-copy); font-size: .8rem; }
+.va .va-metrics dd { font-size: 1.42rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.va .va-metrics small { font-size: .72rem; margin-left: .25rem; font-weight: 500; }
+.va .va-field { display: grid; gap: .34rem; }
+.va .va-field > span:first-child { color: var(--va-ink); font-size: .88rem; font-weight: 650; }
+.va .va-field select, .va .va-field input { width: 100%; box-sizing: border-box; border: 1px solid #a6b7b1; border-radius: 6px; background-color: white; color: var(--va-ink); font: inherit; font-size: .91rem; line-height: 1.45; min-height: 2.65rem; padding: .45rem .65rem; }
+.va .va-number { display: flex; max-width: 16rem; align-items: center; gap: .5rem; }
+.va .va-btn { display: inline-block; margin-top: .9rem; border: 1px solid var(--va-accent); color: #fff; background: var(--va-accent); padding: .56rem .94rem; font: inherit; line-height: 1.45; font-size: .9rem; font-weight: 650; border-radius: 7px; cursor: pointer; }
+.va .va-btn:hover { background: #42348e; }
+.va .va-btn-secondary { background: white; color: var(--va-accent); }
+.va .va-btn-secondary:hover { background: var(--va-soft); }
+.va button:focus-visible, .va input:focus-visible, .va select:focus-visible { outline: 3px solid #2e83b3; outline-offset: 2px; }
+.va .va-note { margin-top: 1rem; padding: .75rem 1rem; border-left: 4px solid #81958c; background: var(--va-soft); border-radius: 5px; }
+.va .va-note strong { display: block; font-size: .95rem; }
+.va .va-note p { font-size: .88rem; color: var(--va-copy); margin-top: .15rem; }
+.va .va-note-ok { border-color: #26745c; background: #ecf5ef; }
+.va .va-note-warn { border-color: #af762b; background: #fbf2e5; }
+.va .va-formula { border: 1px solid var(--va-line); border-left: 4px solid var(--va-accent); background: var(--va-soft); border-radius: 8px; margin-bottom: 1rem; padding: .8rem 1rem; display: flex; gap: .8rem 1.6rem; align-items: center; }
+.va .va-formula > div { display: grid; flex-shrink: 0; }
+.va .va-formula > div span, .va .va-kicker { color: var(--va-accent); font-size: .78rem; font-weight: 650; }
+.va .va-formula > div strong { font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.va .va-formula p { font-size: .88rem; color: var(--va-copy); }
+.va .va-kicker + h3 { margin-top: .25rem; }
+.va .va-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.va .va-table th, .va .va-table td { padding: .45rem 0; border-bottom: 1px solid var(--va-line); text-align: left; }
+.va .va-table td, .va .va-table thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.va .va-table thead { color: var(--va-copy); font-size: .8rem; }
+.va .va-table th { font-weight: 550; }
+.va .va-switch { display: flex; gap: .4rem; margin: .75rem 0; }
+.va .va-switch button { padding: .3rem .75rem; font-size: .84rem; }
+@media (max-width: 740px) {
+  .va .va-layout, .va .va-labs { grid-template-columns: minmax(0, 1fr); }
+  .va .va-formula { align-items: flex-start; flex-direction: column; }
+}

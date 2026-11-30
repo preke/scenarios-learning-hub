@@ -14,6 +14,9 @@
   <script src="model.js" defer></script>
   <script src="experiment.js" defer></script>
   <script src="sky.js" defer></script>
+<link rel="stylesheet" href="../common/curriculum.css">
+<script defer src="../common/curriculum.js"></script>
+<script defer src="../common/curriculum-ui.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到课程内容</a>
@@ -21,6 +24,7 @@
   <button class="wordmark" data-nav="studio" aria-label="Sky Lab 天文观测实验室首页"><span class="brand-mark"><i data-icon="scope"></i></span><b lang="en">Sky Lab</b><span class="brand-cn">天文观测实验室</span></button>
   <nav class="primary-nav" aria-label="课程导航"><button data-nav="studio" aria-current="page">任务工作台</button><button data-nav="map">知识图谱</button><button data-nav="resources">学习资料</button></nav>
   <button class="progress-btn" id="progress-open"><span class="progress-ring" id="progress-ring"></span><span>学习进度</span><b id="progress-count">0 / 3</b></button>
+<a class="hub-home" href="../index.html" aria-label="返回场景学习中心主页">返回主页</a>
 </div></header>
 <main id="main" tabindex="-1">
   <noscript>请启用 JavaScript 以操作望远镜、比较曝光并判读星图。<a href="../index.html">返回场景目录</a></noscript>
@@ -30,7 +34,8 @@
       <div class="title-row"><h1>用望远镜寻找空间碎片</h1><button class="outline-btn brief-btn" id="brief-open"><i data-icon="book"></i>任务简报<i data-icon="chevron"></i></button></div>
       <p>今晚你在山顶观测站值班。调试光学望远镜，比较长短曝光，从连续星图中找出值得复查的移动光点。</p>
     </section>
-    <nav class="steps" aria-label="任务阶段">
+    <div lang="zh-CN" data-curriculum="telescope" data-hub="../index.html"></div>
+<nav class="steps" aria-label="任务阶段">
       <button class="step" data-stage="explore" aria-current="step"><span class="step-num">01</span><span><b>探索望远镜</b><small>认识四个组件</small></span><i data-icon="scope"></i></button>
       <button class="step" data-stage="experiment"><span class="step-num">02</span><span><b>曝光实验</b><small>比较移动光迹</small></span><i data-icon="aperture"></i></button>
       <button class="step" data-stage="readout"><span class="step-num">03</span><span><b>星图判读</b><small>提交观测记录</small></span><i data-icon="layers"></i></button>

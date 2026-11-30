@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从零设计并制造一辆车 · Motor Lab 工程工作室</title>
+<link rel="stylesheet" href="../../common/site.css?v=12a4ca3a70b1">
+<link rel="stylesheet" href="../../common/curriculum.css?v=a6a4e8e1b766">
+<link rel="stylesheet" href="../activities.css?v=4fcc9a71d82d">
+<link rel="stylesheet" href="../investigation.css?v=f5527ba51122">
+<link rel="stylesheet" href="../course-workbench.css?v=2e645e265dc5">
+<link rel="stylesheet" href="../project-studio.css?v=b526fab9f46e">
+<link rel="stylesheet" href="../process-lab.css?v=3a6561499c25">
+<link rel="stylesheet" href="../experiment-bench.css?v=80c5fd431ddf">
+<link rel="stylesheet" href="../trial-visual.css?v=8013d2183360">
+<link rel="stylesheet" href="../trial-feedback.css?v=6338f03c717b">
+<link rel="stylesheet" href="../trial-compare.css?v=8f050fd9523f">
+<link rel="stylesheet" href="../build-view.css?v=e8c7c6ce2e8f">
+<link rel="stylesheet" href="reference.css?v=135f7b8d9cee">
+<link rel="stylesheet" href="assembly-ref.css?v=eca13ce8f76c">
+<link rel="stylesheet" href="part-studio.css?v=91ff4bd29559">
+<link rel="stylesheet" href="grade-mission.css?v=e9ad107ab50f">
+<link rel="stylesheet" href="vehicle-trials.css?v=9a9f99b7da8d">
+<link rel="stylesheet" href="legacy-course.css?v=03138920394f">
+<link rel="stylesheet" href="subsystem.css?v=171567435ea1">
+<link rel="stylesheet" href="telemetry.css?v=60ceb92f834c">
+<link rel="stylesheet" href="tutor-panel.css?v=ce8ef0f5b95e">
+<link rel="stylesheet" href="studio-columns.css?v=f45b4e53eaa4">
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <a href="#overview" data-route class="brand" aria-label="Motor Lab，回到整车图"><span class="mark" aria-hidden="true">M</span>Motor Lab</a><span class="brand-sub">汽车工程实验室</span>
+  <button class="directory-open" id="open-directory" type="button" aria-haspopup="dialog" aria-controls="task-directory"><span aria-hidden="true">☰</span> 任务目录</button>
+  <a class="hub-home" href="../../index.html" aria-label="返回场景学习中心主页">返回主页</a>
+</div></header>
+<main class="workspace">
+  <div class="lesson-head"><h1 id="lesson-title">从零设计并制造一辆车</h1>
+    <div class="vehicle-choice"><span>我的样车</span><div class="car-choices" role="group" aria-label="选择动力构型"><button type="button" data-car="ice" aria-pressed="false">燃油</button><button type="button" data-car="hev" aria-pressed="true">48 V 轻混</button><button type="button" data-car="bev" aria-pressed="false">纯电</button></div></div>
+  </div>
+  <section id="overview" aria-labelledby="model-title" tabindex="-1">
+    <details id="vehicle-map" open><summary>整车爆炸图 <span id="map-caption"></span></summary><div class="overview-panel">
+      <section class="scene-block" aria-labelledby="model-title">
+        <div class="scene-head"><div class="scene-heading"><h2 id="model-title">选择总成</h2><p id="model-label"></p></div></div>
+        <div id="atlas-host"></div>
+      </section>
+      <aside class="part-panel" id="part-panel" aria-labelledby="selected-title">
+        <div class="part-heading"><span class="section-label">已选部件</span><h3 id="selected-title">48 V 启动发电一体机</h3><p id="part-description"></p></div>
+        <p id="atlas-installed"></p>
+        <div class="part-challenge" id="part-challenge"><h4>部件试验</h4><p id="part-challenge-title"></p><p id="part-challenge-guide"></p><button type="button" id="start-part-task">开始试验 <span aria-hidden="true">→</span></button></div>
+        <button type="button" id="ask-part" class="context-tutor">向导师询问这个部件 ↗</button>
+      </aside>
+    </div></details>
+  </section>
+  <section id="module-progress" aria-labelledby="module-progress-title" tabindex="-1">
+    <div class="mp-heading"><div><h2 id="module-progress-title">按总成做实验</h2><span id="module-count"></span></div><progress id="module-meter" value="0" aria-label="已通过实验"></progress></div>
+    <nav id="module-list" aria-label="本车型模块工作台"></nav>
+    <div class="mp-next"><span id="module-next-note"></span><button id="module-config" class="work-primary">用已通过的方案配置整车 →</button></div>
+  </section>
+  <div class="bench-heading"><div><p id="bench-scale"></p><h2 id="bench-title">模块工作台</h2></div><a id="switch-scale" data-route href="#road">整车装配与试车 →</a></div>
+  <div class="studio-grid">
+  <div class="studio-center" id="studio-center">
+    <div id="vehicle-workbench" tabindex="-1">
+      <div id="module-curriculum"></div>
+      <section class="accent-detail"><h3 data-accent-heading>总成拆解</h3><div id="accent-detail"></div></section>
+      <section id="shaft-rig" class="work-card" hidden aria-labelledby="shaft-title">
+        <h3 id="shaft-title">转动输入轴，输出轴跟着走多远？</h3>
+        <div id="shaft-topic" class="task-topic"></div>
+        <div class="shaft-line"><div><i class="shaft-dial" id="shaft-in"></i><small>输入轴</small></div><label>两挡教学齿组 <select id="shaft-gear"><option value="0">低挡</option><option value="1">高挡</option></select></label><div><i class="shaft-dial" id="shaft-out"></i><small>输出轴</small></div></div>
+        <label>转动输入轴 <input id="shaft-turn" type="range" min="0" max="2160" step="5" value="0"></label><output id="shaft-reading" for="shaft-turn shaft-gear"></output>
+      </section>
+  <section id="systems" aria-label="子系统设计" tabindex="-1" hidden><div id="systems-host"></div></section>
+  <section id="parts" tabindex="-1" aria-label="部件工程任务" hidden><div id="part-studio"></div><div id="next-task-link"></div></section>
+    </div>
+    <section id="road-workbench" tabindex="-1" class="work-card" hidden>
+      <h3 id="road-mission"></h3><p id="road-sample-line"></p>
+      <div id="road-curriculum"></div>
+      <ol id="road-steps" aria-label="本次试车进度"><li>选择试车样车</li><li>虚拟试车</li><li>记录结论</li></ol>
+      <p id="road-progress" role="status"></p>
+      <details id="road-settings"><summary>样车配置与工况</summary>
+        <p id="road-sources"></p><div id="road-config"></div>
+        <div id="saved-modules"></div><details><summary>查看所选方案的台架记录</summary><div id="module-receipts"></div></details>
+        <div class="road-controls"><label>试车工况 <select id="road-condition"><option value="hill">坡道行驶 · 低挡</option><option value="cruise">平路巡航 · 高挡</option></select></label>
+          <label>载荷 <select id="road-load"><option value="1">额定满载</option><option value="0.5">半载</option><option value="0">空载</option></select></label>
+        </div><p id="road-brief"></p>
+        <details id="road-gear-why"><summary>为什么换齿组后要在同一工况复测？</summary>
+          <p>轮端转矩约等于输入转矩 × 传动比 × 传动效率。在相同输入转速下，传动比越大，轮速越低。换齿组时，保持载荷和路线相同，再比较车速曲线。</p>
+        </details>
+      </details>
+      <p id="road-status"></p>
+      <button id="road-confirm" class="work-primary">确认样车与工况</button>
+      <button id="road-test" class="work-primary" hidden>运行虚拟试车</button>
+      <button id="road-guide-start" type="button">给我一个起点</button>
+      <section id="road-evidence" hidden aria-labelledby="road-chart-title"><h4 id="road-chart-title"></h4>
+        <svg id="road-chart" viewBox="0 0 300 150" role="img" aria-label="样车在 12 秒试车中的车速与目标车速"></svg>
+        <div id="road-legend"></div><div id="road-signals" class="fx-live"></div><p id="road-performance"></p></section>
+      <label id="road-replay" hidden>回放 <input id="road-time" type="range" min="0" max="12" value="12"><output id="road-frame"></output></label>
+      <label id="road-before-label" hidden><input type="checkbox" id="road-before"> 对照装车前的车速</label>
+      <div id="road-reading-guide" hidden>
+        <button id="road-guide-analysis" type="button">帮我分析这次结果</button>
+        <details><summary>为什么要看全程最低车速？</summary>
+          <p id="road-reading-why"></p>
+        </details>
+      </div>
+      <form id="road-review" hidden>
+        <label for="road-note">看曲线写下你的判断</label>
+        <textarea id="road-note" rows="2" maxlength="500" required placeholder="样车能维持目标车速吗？写下依据或下一步想调整的参数。"></textarea>
+        <button class="work-primary">保存判断和当前秒的读数</button>
+      </form>
+      <div id="road-conclusion" hidden><strong>我的试车结论</strong><p id="road-saved-note"></p><small id="road-citation"></small><button id="road-revise">修改判断</button></div>
+      <a id="road-return" data-route href="#parts" hidden>返回模块复验 →</a>
+      <details><summary>试车条件与判定标准</summary><p>用等效纵向动力学计算 12 秒。巡航使用高挡，上坡使用低挡。全程最低车速达到目标车速减 0.5 km/h，即为达标。</p></details>
+      <details class="road-more"><summary>装配与专项试验</summary><nav class="bench-links"><a data-route href="#assembly">总成安装顺序</a><a data-route href="#grade">坡道牵引力校核</a><a data-route href="#systems?unit=vehicle">子系统联试</a></nav></details>
+    </section>
+  <div id="task-courses" data-curriculum="vehicle" data-hub="../../index.html"></div>
+  <section id="assembly" tabindex="-1" aria-label="简化整车装配台" hidden><div id="bench-host"></div><div class="workshop-stage-links"><span>制造任务</span><a href="#project?step=manufacture" data-route>试制与检验零件 →</a></div></section>
+  <section id="grade" tabindex="-1" aria-label="满载车辆能否爬上坡" hidden><div id="mhev-road" hidden></div><div id="grade-host"></div><div class="workshop-stage-links"><span>更多验证</span><a data-route href="#systems?unit=vehicle">已装子系统联试 →</a><a href="#experiment" data-route>编排组合试验 →</a><a href="#project?mode=validate" data-route>检查转弯半径 →</a></div></section>
+  <section id="experiment" tabindex="-1" aria-label="模块组合试验台" hidden><div id="experiment-host"></div></section>
+  <section id="project" tabindex="-1" aria-label="工程项目与专题" hidden><div id="project-host"></div></section>
+  
+  </div>
+  <div id="tutor-host"></div>
+  </div>
+</main>
+<dialog id="task-directory" aria-labelledby="directory-title"><div class="directory-head"><h2 id="directory-title">任务目录</h2><button type="button" id="close-directory" aria-label="关闭任务目录">×</button></div>
+  <div class="directory-grid">
+    <section><h3>部件与设计</h3><a data-route href="#overview">整车爆炸图</a><a data-route href="#systems">子系统设计工作台</a><a data-route href="#systems?unit=aero">车身与风阻</a><a data-route href="#systems?unit=can">轮速与 CAN 通信</a><a id="fuel-route-link" data-route href="#parts?part=tank">低油量坡道试车</a><a data-route href="#parts?browse=courses">按课程找部件试验</a><a data-route href="#project?step=requirements">整车设计指标</a><a data-route href="#project?mode=path">动力路径</a><a data-route href="#project?mode=compare">动力构型对照</a><a data-route href="#project?mode=gearing-lab">减速比选型</a><a data-route href="#project?mode=design">底盘选型</a></section>
+    <section><h3>制造与装配</h3><a data-route href="#assembly">样车装配台</a><a data-route href="#project?step=manufacture">零件试制与首件检验</a><a data-route href="#project?step=assembly">装配顺序与轮速联调</a></section>
+    <section><h3>验证与扩展</h3><a data-route href="#road">整车装配与试车</a><a data-route href="#systems?unit=vehicle">样车联合验收</a><a data-route href="#grade">满载爬坡</a><a data-route href="#experiment">模块组合试验</a><a data-route href="#project?mode=validate">转弯半径验收</a><a data-route href="#project?mode=upgrade">自动泊车</a><a data-route href="#project?step=acceptance">整车验收</a><a data-route href="#project?step=acceptance&amp;evidence=1">样车工程档案</a></section>
+  </div>
+</dialog>
+<script src="../../common/curriculum.js?v=9173486f62be"></script>
+<script src="../../common/curriculum-ui.js?v=187d0bb90c9e"></script>
+<script src="../../common/icons.js?v=7dd00d4e8922"></script>
+<script src="../learning-notes.js?v=f3d17ec34613"></script>
+<script src="../course-map.js?v=5146319e2cee"></script>
+<script src="../project-model.js?v=26f91494922c"></script>
+<script src="../build-state.js?v=f18648c9ea56"></script>
+<script src="../workbench-drag.js?v=6f163381340a"></script>
+<script src="../experiment-engine.js?v=d5b62f1d59f0"></script>
+<script src="../trial-timeline.js?v=a1763b800a70"></script>
+<script src="../trial-visual.js?v=8aab7cbb8c05"></script>
+<script src="../trial-feedback.js?v=e1f35e41b038"></script>
+<script src="../trial-compare.js?v=a97c587b74bd"></script>
+<script src="../experiment-bench.js?v=06fac7aef46a"></script>
+<script src="../activities.js?v=9217533b2a91"></script>
+<script src="../exploration-lab.js?v=bbd726dc273e"></script>
+<script src="../course-workbench.js?v=1f5f1c021b03"></script>
+<script src="../process-lab.js?v=0b0578830f3e"></script>
+<script src="../project-studio.js?v=60a34692a5fa"></script>
+<script src="accent/three-viewer.min.js?v=6fc6e0c39770"></script>
+<script src="accent-atlas.js?v=76444b4c1b9d"></script>
+<script src="mhev-lab.js?v=7a73159827b6"></script>
+<script src="assembly-ref.js?v=a160cdf43ef3"></script>
+<script src="part-tasks.js?v=4d9767e7d7e4"></script>
+<script src="task-topic.js?v=3897b34822f5"></script>
+<script src="tank-lesson.js?v=4bc4f2ebc37b"></script>
+<script src="part-principles.js?v=a3eeaa14538d"></script>
+<script src="part-studio.js?v=2ce765fb36b3"></script>
+<script src="grade-mission.js?v=58e5fc49d777"></script>
+<script src="road-workbench.js?v=11c686ea18e7"></script>
+<script src="vehicle-trials.js?v=36e9624b9689"></script>
+<script src="legacy-course.js?v=c1d2030adf76"></script>
+<script src="network-aero-model.js?v=171c2680fee1"></script>
+<script src="subsystem-model.js?v=01dc9118218f"></script>
+<script src="module-plans.js?v=f3aa39d13cfc"></script>
+<script src="network-aero-ui.js?v=21d53a6f1214"></script>
+<script src="subsystem-scenes.js?v=3022e20be7e1"></script>
+<script src="subsystem-knowledge.js?v=41775fa6da0f"></script>
+<script src="system-layout.js?v=13bb97d36d89"></script>
+<script src="subsystem-learning-ui.js?v=4ff759fe9b84"></script>
+<script src="subsystem-studio.js?v=86de444eec59"></script>
+<script src="tutor-guide.js?v=3c9e0d7beb48"></script>
+<script src="tutor-panel.js?v=6b90dde76973"></script>
+<script src="reference.js?v=68cbbe3aaf3b"></script>
+</body></html>

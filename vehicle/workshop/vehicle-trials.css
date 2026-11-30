@@ -1,0 +1,7 @@
+/* The experiment and project components share symbols from common/icons.js. */
+svg.defs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+i[data-icon]{display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+i[data-icon]>svg{height:1em;width:1em;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.experiment-links{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:.75rem .25rem}
+.experiment-links p{margin:0;color:#536d70;font-size:.84rem;line-height:1.5}
+.experiment-links button{flex-shrink:0}

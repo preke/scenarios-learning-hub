@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>__TITLE__</title>
+    <style>
+      __STYLE__
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1 id="title"></h1>
+          <p class="sub" id="subtitle"></p>
+        </div>
+      </header>
+      <div class="panel">
+        <section aria-label="模型视图">
+          <div class="stage">
+            <canvas
+              id="model"
+              tabindex="0"
+              aria-label="可旋转的真实车辆三维模型，方向键旋转，加减号缩放。也可在右栏选择总成。"
+            ></canvas
+            ><span class="legend" id="viewname"></span>
+            <div class="toolbar">
+              <button type="button" id="smaller" aria-label="缩小模型">−</button
+              ><button type="button" id="larger" aria-label="放大模型">
+                ＋</button
+              ><button type="button" id="reset">复位</button>
+            </div>
+          </div>
+          <div class="bar">
+            <label for="spread">总成分解</label
+            ><input
+              type="range"
+              id="spread"
+              min="0"
+              max="100"
+              value="0"
+              step="1"
+            /><output id="amount" for="spread">0%</output>
+          </div>
+          <p class="help">
+            拖动旋转，滚轮缩放。点选模型或选择右侧总成。键盘方向键可旋转。
+          </p>
+        </section>
+        <aside class="details">
+          <h2>选择总成</h2>
+          <div id="groups" class="groups"></div>
+          <div class="readout" aria-live="polite">
+            <strong id="selection"></strong>
+            <p id="info"></p>
+          </div>
+          <button
+            class="secondary"
+            id="isolate"
+            type="button"
+            disabled
+            aria-pressed="false"
+          >
+            单独查看
+          </button>
+        </aside>
+      </div>
+      <details class="credit">
+        <summary>原始模型、授权与处理说明</summary>
+        <p id="attribution"></p>
+        <p id="notes"></p>
+      </details>
+    </main>
+    <script id="config" type="application/json">
+      __CONFIG__
+    </script>
+    <script id="geometry" type="application/json">
+      __GEOMETRY__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>
