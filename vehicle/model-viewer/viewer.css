@@ -16,9 +16,9 @@ body {
     sans-serif;
 }
 main {
-  max-width: 1200px;
+  width: var(--hub-page-width);
   margin: auto;
-  padding: 14px;
+  padding-block: 14px;
 }
 header {
   display: flex;
@@ -255,7 +255,7 @@ summary:focus-visible {
 }
 @media (max-width: 620px) {
   main {
-    padding: 8px;
+    padding-block: 8px;
   }
   .panel {
     grid-template-columns: 1fr;

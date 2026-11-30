@@ -143,7 +143,7 @@
     const p=c.part, rows=p?.courses||[];
     const explicit=rows.find(row=>row.knowledge&&q.includes(row.knowledge))||rows.find(row=>row.name&&q.includes(row.name));
     const course=explicit||c.course||rows[0];
-    if(!course?.name) return '在场景顶部可以查看当前车型关联的课程。进入已关联课程的实验，在工作台顶部的「本实验关联课程」点英文主题，可打开 PolyU 的对应教学内容。';
+    if(!course?.name) return '在场景顶部可以查看当前车型关联的科目。进入对应实验后，点工作台顶部的英文主题链接可以打开 PolyU 大纲的相应页面。';
     if(/还.*用|未来|哪些场景|其他.*(任务|应用)|还能/.test(q)){
       const applications=[
         [/电机|电力电子|电机控制/,'后桥电驱匹配时，用转矩和转速核对电机的工作点；逆变控制时，用同一转矩请求反推电流需求。'],

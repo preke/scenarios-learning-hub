@@ -16,9 +16,18 @@ window.CoolingTwinCourse={
       if(host.hidden)return null;
       const list=el('cool-courses');
       if(list.dataset.type!==task.type){
-        list.replaceChildren(...courses.map(([code,topic,use])=>{
-          const item=document.createElement('li');item.append(window.HubCourseLink(code,'parts?part=cooling',task.type),' · '+topic+'。'+use);return item;
-        }));list.dataset.type=task.type;
+        list.replaceChildren(...courses.map(use=>{
+          const item=document.createElement('li');
+          item.append(window.HubTopicRow(use));
+          if(use[2]){
+            const note=document.createElement('p');
+            note.textContent=use[2];
+            note.lang='en';
+            item.append(note);
+          }
+          return item;
+        }));
+        list.dataset.type=task.type;
       }
       const cfg=settings(),effective=cfg.model==='effective',k=effective?cfg.k:1;
       const model=window.TaskCatalog.get(task.type,'cooling');

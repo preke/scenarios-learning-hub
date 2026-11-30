@@ -1,23 +1,46 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="在 Scenarios Learning Hub 探索机械臂、立方星、天文望远镜、电子电路与汽车工程，动手完成工程任务。">
-<title>Scenarios Learning Hub · 场景教学实验室</title>
+<meta name="description" content="Explore five hands-on engineering scenarios in robotics, satellites, astronomy, electronics and vehicle design. Find a scenario by PolyU subject.">
+<title>Scenarios Learning Hub</title>
 <style>
 :root{color-scheme:light;--ink:#272939;--muted:#616577;--purple:#7563ce;--deep:#5e4fb0;--soft:#efecfa;--line:#e0e1eb;--shell:#f8f9fc;--paper:#fff;font-family:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--shell);font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}h1,h2,p{margin:0}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #8977dc;outline-offset:5px}svg.icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.defs{position:absolute;width:0;height:0;overflow:hidden}
-header{background:var(--paper);border-bottom:1px solid var(--line)}.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;margin:0 auto;width:min(100% - 80px,1456px)}.brand{display:inline-flex;align-items:center;gap:12px;line-height:1.15}.brand-symbol{width:34px;height:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;transform:rotate(-8deg)}.brand-symbol i{display:block;background:var(--purple);border-radius:4px}.brand-symbol i:nth-child(2){background:#b8ade8;border-radius:9px 4px 4px 4px}.brand-symbol i:nth-child(3){background:#a9c9e6}.brand-symbol i:nth-child(4){background:#dbd5f3}.brand-name{font-size:21px;font-weight:650;letter-spacing:-.65px}.brand-name small{display:block;font-size:10px;letter-spacing:1.1px;margin-top:3px;color:var(--muted);font-weight:500}.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#5a5672;font-weight:550;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:white}.back .icon{font-size:15px}.back:hover{color:var(--deep);background:#f7f5fe;border-color:#cfc8e8}
-main{width:min(100% - 96px,1180px);margin:0 auto;flex:1;padding:clamp(34px,4.5vh,64px) 0 36px}.intro{margin:0 0 25px}.intro h1{font-size:clamp(36px,3.2vw,48px);line-height:1.27;letter-spacing:-.055em;font-weight:680}.intro p{font-size:15px;line-height:1.85;color:var(--muted);margin-top:10px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;position:relative;transition:border-color .16s,box-shadow .16s;box-shadow:0 2px 5px #27293905}.card:hover{border-color:#b5a9da;box-shadow:0 5px 18px #45376b0b}.image-link{display:block;position:relative;background:#e6e8f2;aspect-ratio:1.96;overflow:hidden}.satellite .image-link{background:#0c1424}.image-link img{width:100%;height:100%;object-fit:cover;display:block}.copy{padding:21px clamp(19px,2vw,29px) 0;display:flex;flex-direction:column;flex:1}.category{display:flex;gap:6px;align-items:center;color:var(--deep);font-size:12px;letter-spacing:.02em;font-weight:600}.category .icon{width:15px;height:15px}.card h2{font-weight:660;font-size:clamp(22px,2vw,29px);line-height:1.35;letter-spacing:-.04em;margin:9px 0 8px}.summary{max-width:36em;font-size:14px;line-height:1.85;color:var(--muted);margin-bottom:20px}.card-foot{border-top:1px solid #e9e9f0;margin-top:auto;padding:14px 0 15px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}.facts{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.fact{font-size:12px;color:#646779;display:inline-flex;align-items:center;gap:5px}.fact .icon{font-size:15px;color:#8b859c}.launch{background:var(--soft);border-radius:7px;padding:7px 12px;color:var(--deep);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;line-height:1.45;white-space:nowrap}.launch .icon{font-size:14px}.card:hover .launch{background:var(--purple);color:white}.bottom{border-top:1px solid var(--line);color:#686b7e;font-size:12px}.bottom-inner{width:min(100% - 96px,1180px);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}.bottom-inner span:first-child{font-weight:600}.bottom a{display:inline-flex;align-items:center;gap:6px}.bottom a:hover{color:var(--deep);text-decoration:underline}
-@media(max-width:1050px){main,.bottom-inner{width:calc(100% - 56px)}.header-inner{width:calc(100% - 52px)}.cards{gap:18px}.facts{gap:9px}.copy{padding:18px 19px 0}.intro{margin-bottom:20px}}
-@media(max-width:700px){.header-inner{width:calc(100% - 34px);min-height:64px}.brand-symbol{width:27px;height:29px;gap:3px}.brand-name{font-size:18px}.brand-name small{font-size:9px}.back{font-size:12px}.cards{grid-template-columns:1fr}.intro h1{font-size:32px}.intro p{font-size:14px}main,.bottom-inner{width:calc(100% - 34px)}main{padding-top:25px}.bottom{font-size:11px}}
-/* Vehicle illustration from the course artwork. */
-.vehicle .image-link{background:#f1eae4 url("assets/vehicle.webp") no-repeat 34.2% 83.8%/457% auto}
-.vehicle .card-foot,.vehicle-actions{flex-wrap:wrap}.vehicle-actions{display:flex;gap:12px;align-items:center;margin-left:auto}
-.card .launch::after{content:"";position:absolute;inset:0}.course-link{position:relative;z-index:1;font-size:13px;color:var(--deep);padding:6px 0}.course-link:hover{text-decoration:underline}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;margin:0 auto;width:var(--hub-page-width)}.brand{display:inline-flex;align-items:center;gap:12px;line-height:1.15}.brand-symbol{width:34px;height:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;transform:rotate(-8deg)}.brand-symbol i{display:block;background:var(--purple);border-radius:4px}.brand-symbol i:nth-child(2){background:#b8ade8;border-radius:9px 4px 4px 4px}.brand-symbol i:nth-child(3){background:#a9c9e6}.brand-symbol i:nth-child(4){background:#dbd5f3}.brand-name{font-size:21px;font-weight:650;letter-spacing:-.65px}.brand-name small{display:block;font-size:10px;letter-spacing:1.1px;margin-top:3px;color:var(--muted);font-weight:500}.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#5a5672;font-weight:550;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:white}.back .icon{font-size:15px}.back:hover{color:var(--deep);background:#f7f5fe;border-color:#cfc8e8}
+main{width:var(--hub-page-width);margin:0 auto;flex:1;padding:clamp(34px,4.5vh,64px) 0 36px}
+.intro{margin:0 0 25px;container-type:inline-size}
+.intro h1{font-size:max(.875rem,2.12cqi);line-height:1.3;letter-spacing:-.035em;font-weight:680;text-wrap:balance}
+.intro .scenario-term{color:var(--deep);font-weight:650}
+.intro .course-term{color:#176b63;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;transition:border-color .16s,box-shadow .16s}
+.card:hover,.card:focus-within{border-color:#b5a9da;box-shadow:0 4px 14px #45376b0b}
+.image-link{background:#edf0f5;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line)}
+.image-link img{display:block;width:100%;height:100%;object-fit:cover}
+.copy{display:flex;flex:1;flex-direction:column;padding:14px 15px 0}
+.category{display:flex;align-items:center;gap:5px;color:var(--deep);font-size:11px;font-weight:600;line-height:1.4}
+.category .icon{width:14px;height:14px}
+.card h2{font-size:20px;font-weight:660;line-height:1.2;letter-spacing:-.035em;margin:7px 0}
+.summary{font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:14px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e9e9f0;margin-top:auto;padding:9px 0}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px}
+.fact{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.fact .icon{font-size:13px}
+.launch{display:inline-flex;align-items:center;gap:5px;flex:none;padding:6px 8px;border-radius:6px;background:var(--soft);color:var(--deep);font-weight:600;font-size:12px;line-height:1.4}
+.launch .icon{font-size:14px}
+.card .launch::after{content:"";position:absolute;inset:0}
+.card:hover .launch,.card:focus-within .launch{background:var(--deep);color:white}
+@media(max-width:999px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:759px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:539px){.cards{grid-template-columns:1fr}}
+.bottom{border-top:1px solid var(--line);color:#686b7e;font-size:12px}.bottom-inner{width:var(--hub-page-width);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}.bottom-inner span:first-child{font-weight:600}.bottom a{display:inline-flex;align-items:center;gap:6px}.bottom a:hover{color:var(--deep);text-decoration:underline}
+@media(max-width:1050px){.intro{margin-bottom:20px}}
+@media(max-width:700px){.header-inner{min-height:64px}.brand-symbol{width:27px;height:29px;gap:3px}.brand-name{font-size:18px}.brand-name small{font-size:9px}.back{font-size:12px}main{padding-top:25px}.bottom{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="common/page-layout.css">
 <link rel="stylesheet" href="common/curriculum.css">
 <script defer src="common/curriculum.js"></script>
 <script defer src="common/curriculum-ui.js"></script>
@@ -32,45 +55,51 @@ main{width:min(100% - 96px,1180px);margin:0 auto;flex:1;padding:clamp(34px,4.5vh
 <symbol id="arm" viewBox="0 0 24 24"><path d="M2 21h11M5 20l2-6m3 6-1-6m3-4 5-4m0-2-4 1M8 9l2-4m1-1 6 2m1 0 3 3-1 2m-2-2-1 1"/><circle cx="8" cy="12" r="2.4"/><circle cx="11" cy="4" r="1.6"/><circle cx="18" cy="6" r="1.5"/></symbol>
 <symbol id="scope" viewBox="0 0 24 24"><path d="m3 9 12-5 2 5-12 5zM15 4l3-1.3 2.4 5.8-3.4 1.3M6 14l1 2.5 3-1.2-1-2.5M11 13l2 3m-1-2-5 7m5-7 5 7"/></symbol>
 <symbol id="resistor" viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></symbol>
-<symbol id="truck" viewBox="0 0 24 24"><path d="M2 7h8v10h3m-11 0V7m0 10h2m6-5h11v5h-2M3 11h4V8"/><circle cx="6.5" cy="17" r="2.3"/><circle cx="16.5" cy="17" r="2.3"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="M5 17H3v-5l3-1 3-5h7l3 5 2 1v5h-2M8 17h8M6 11h13"/><circle cx="6.5" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></symbol>
 <symbol id="modules" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
 </defs></svg>
-<header><div class="header-inner"><a href="index.html" class="brand" aria-label="Scenarios Learning Hub 场景目录"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name" lang="en">Scenarios<small>Learning Hub</small></span></a><a class="back" href="https://preke.github.io/demo.html#scenarios-learning-hub"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>返回 Demos</a></div></header>
+<header><div class="header-inner"><a href="index.html" class="brand" aria-label="Scenarios Learning Hub home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name" lang="en">Scenarios<small>Learning Hub</small></span></a><a class="back" href="https://preke.github.io/demo.html#scenarios-learning-hub"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>Back to demos</a></div></header>
 <main>
-<div class="intro"><h1>场景教学实验室</h1><p>选择一项工程任务，探索三维模型，再用实验结果完成自己的设计或观测记录。</p></div>
-<section class="cc-filter" aria-labelledby="course-heading"><header><h2 id="course-heading">按课程找场景</h2><button type="button" class="cc-all">全部场景</button></header><div class="cc-grid"></div><output aria-live="polite"></output></section>
+<div class="intro">
+  <h1>Start with a <span class="scenario-term">scenario</span> to find the <span class="course-term">subjects</span> you need to learn, or start with a <span class="course-term">subject</span> to see where it applies.</h1>
+</div>
+<section class="cc-filter" aria-labelledby="course-heading">
+  <header><h2 id="course-heading">Find scenarios by subject</h2><button type="button" class="cc-all">All scenarios</button></header>
+  <div class="cc-grid"></div>
+  <output aria-live="polite" aria-atomic="true"><span class="cc-count"></span> <span class="cc-rationale" hidden></span></output>
+</section>
 <div class="cards">
 <article class="card robot" data-scenario-card="robot-arm" aria-labelledby="robot-title" aria-describedby="robot-summary robot-facts">
-<div class="image-link"><img src="assets/robot-arm.webp" alt="机械臂的夹爪正对着传送带上的蓝色零件，旁边是目标托盘" width="1080" height="608"></div>
-<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#arm"/></svg>机器人与智能制造</div><h2 id="robot-title">机械臂的第一次抓取</h2>
-<p class="summary" id="robot-summary">把蓝色零件从拾取区送到目标托盘。先观察六轴机械臂怎样运动，再为抓取和放置安排顺序。</p>
-<div class="card-foot"><div class="facts" id="robot-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>45–60 分钟</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>英文课程</span></div><a href="robot-arm/index.html" class="launch" aria-label="进入机械臂场景">进入场景<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="image-link"><img src="assets/scenarios/robot-arm.webp" alt="Inside a factory cell, a robot arm lifts a blue block from a conveyor beside a receiving tray" width="960" height="540"></div>
+<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#arm"/></svg>Robotics</div><h2 id="robot-title">Your robot arm’s first pick</h2>
+<p class="summary" id="robot-summary">Program a six-axis arm to pick up a part from the conveyor and place it in the target tray.</p>
+<div class="card-foot"><div class="facts" id="robot-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>45–60 min</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>English</span></div><a href="robot-arm/index.html" class="launch" aria-label="Open scenario: Robot arm">Open<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></article>
 <article class="card satellite" data-scenario-card="cubesat" aria-labelledby="sat-title" aria-describedby="sat-summary sat-facts">
-<div class="image-link"><img src="assets/cubesat.webp" alt="展开太阳翼的观澜一号立方星飞过蓝色地球上空" width="1280" height="700"></div>
-<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#orbit"/></svg>航天与对地观测</div><h2 id="sat-title">CubeSat 的首次对地观测</h2>
-<p class="summary" id="sat-summary">让「观澜一号」拍下湖区影像。拆看卫星组件，比较日照与地影中的电量，再安排拍摄与下传。</p>
-<div class="card-foot"><div class="facts" id="sat-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>约 25 分钟</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>中文课程</span></div><a href="cubesat/index.html" class="launch" aria-label="进入立方星场景">进入场景<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="image-link"><img src="assets/scenarios/cubesat.webp" alt="A CubeSat with its solar panels deployed orbits above Earth’s cloud-covered horizon" width="960" height="540"></div>
+<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#orbit"/></svg>Space systems</div><h2 id="sat-title">A CubeSat’s first Earth observation</h2>
+<p class="summary" id="sat-summary">Compare battery charge in sunlight and shadow, then schedule a lake image and its downlink to Earth.</p>
+<div class="card-foot"><div class="facts" id="sat-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>~25 min</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Chinese</span></div><a href="cubesat/index.html" class="launch" aria-label="Open scenario: CubeSat">Open<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></article>
 <article class="card telescope" data-scenario-card="telescope" aria-labelledby="telescope-title" aria-describedby="telescope-summary telescope-facts">
-<div class="image-link"><img src="assets/telescope.webp" alt="暮色中的山脊前，叉式架台托起朝向天空的白色望远镜" loading="lazy" width="1280" height="700"></div>
-<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#scope"/></svg>天文与空间环境</div><h2 id="telescope-title">用望远镜寻找空间碎片</h2>
-<p class="summary" id="telescope-summary">在山顶观测站值班。探索望远镜、比较长短曝光，找出三张星图里值得复查的移动光点。</p>
-<div class="card-foot"><div class="facts" id="telescope-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>约 20 分钟</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>中文课程</span></div><a href="telescope/index.html" class="launch" aria-label="进入望远镜场景">进入场景<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="image-link"><img src="assets/scenarios/telescope.webp" alt="A telescope on a mountain observatory terrace points toward the star-filled night sky" loading="lazy" width="960" height="540"></div>
+<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#scope"/></svg>Astronomy</div><h2 id="telescope-title">Track space debris</h2>
+<p class="summary" id="telescope-summary">Compare telescope exposures and look for a moving object in three images of the night sky.</p>
+<div class="card-foot"><div class="facts" id="telescope-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>~20 min</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Chinese</span></div><a href="telescope/index.html" class="launch" aria-label="Open scenario: Telescope">Open<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></article>
 <article class="card circuit" data-scenario-card="circuit" aria-labelledby="circuit-title" aria-describedby="circuit-summary circuit-facts">
-<div class="image-link"><img src="assets/circuit.webp" alt="电子实验台上的面包板、LED 和限流电阻" loading="lazy" width="1280" height="720"></div>
-<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#resistor"/></svg>电子与电路设计</div><h2 id="circuit-title">点亮第一盏 LED</h2>
-<p class="summary" id="circuit-summary">在面包板上搭建指示灯。辨认 LED 极性，接通串联回路，再挑选电阻，让电流落在设计范围内。</p>
-<div class="card-foot"><div class="facts" id="circuit-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>约 20 分钟</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>中文课程</span></div><a href="circuit/index.html" class="launch" aria-label="进入电路场景">进入场景<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="image-link"><img src="assets/scenarios/circuit.webp" alt="A red LED glows on a breadboard beside a power supply at an electronics lab bench" loading="lazy" width="960" height="540"></div>
+<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#resistor"/></svg>Electronics</div><h2 id="circuit-title">Light your first LED</h2>
+<p class="summary" id="circuit-summary">Wire a breadboard circuit, check the LED’s polarity and choose a resistor to set the current.</p>
+<div class="card-foot"><div class="facts" id="circuit-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>~20 min</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Chinese</span></div><a href="circuit/index.html" class="launch" aria-label="Open scenario: LED circuit">Open<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></article>
 <article data-scenario-card="vehicle" class="card vehicle" aria-labelledby="vehicle-title" aria-describedby="vehicle-summary vehicle-facts">
-<div class="image-link" role="img" aria-label="校园运输车及其结构示意"></div>
-<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#truck"/></svg>车辆设计与制造</div><h2 id="vehicle-title">如何从零设计并制造一辆车？</h2>
-<p class="summary" id="vehicle-summary">在爆炸图上搭建样车，拖入试验模块，改变载荷和坡度，比较每次运行。根据试验结果修改设计、试制零件并验收整车。</p>
-<div class="card-foot"><div class="facts" id="vehicle-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#modules"/></svg>六个工程环节</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>中文课程</span></div>
-<div class="vehicle-actions"><a class="launch" href="vehicle/workshop/index.html" aria-label="进入整车设计与制造项目">进入场景<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+<div class="image-link"><img src="assets/scenarios/vehicle.webp" alt="An orange sedan with its hood raised at an inspection station on a factory assembly line" loading="lazy" width="960" height="540"></div>
+<div class="copy"><div class="category"><svg class="icon" aria-hidden="true"><use href="#car"/></svg>Automotive engineering</div><h2 id="vehicle-title">Build a car from scratch</h2>
+<p class="summary" id="vehicle-summary">Assemble a prototype, test it on slopes with different payloads and use the results to refine your design.</p>
+<div class="card-foot"><div class="facts" id="vehicle-facts"><span class="fact"><svg class="icon" aria-hidden="true"><use href="#modules"/></svg>6 stages</span><span class="fact"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Chinese</span></div>
+<a class="launch" href="vehicle/workshop/index.html" aria-label="Open scenario: Vehicle design">Open<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></article>
 </div></main>
-<footer class="bottom"><div class="bottom-inner"><span lang="en">Scenarios Learning Hub</span><a href="https://preke.github.io/index.html">温志远的个人主页<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
+<footer class="bottom"><div class="bottom-inner"><span lang="en">Scenarios Learning Hub</span><a href="https://preke.github.io/index.html">Zhiyuan Wen’s homepage<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
 </body></html>

@@ -14,7 +14,7 @@ BASE = Path(__file__).resolve().parent
 def build(vehicle_dir, output, standalone):
     common = vehicle_dir.parent / "common"
     styles = [
-        common / "site.css", common / "curriculum.css", *(vehicle_dir / f for f in (
+        common / "page-layout.css", common / "site.css", common / "curriculum.css", *(vehicle_dir / f for f in (
             "activities.css", "investigation.css", "course-workbench.css", "project-studio.css",
             "process-lab.css", "experiment-bench.css", "trial-visual.css", "trial-feedback.css",
             "trial-compare.css", "build-view.css")),
@@ -45,6 +45,12 @@ def build(vehicle_dir, output, standalone):
         if not standalone:
             return f'<script src="{ref}"></script>'
         data = p.read_text(encoding="utf-8")
+        if p.name == "curriculum-ui.js":
+            marks = {
+                logo.stem.upper(): "data:image/png;base64," + base64.b64encode(logo.read_bytes()).decode()
+                for logo in sorted((vehicle_dir.parent / "assets" / "departments").glob("*.png"))
+            }
+            data = "window.HubDepartmentMarks=" + json.dumps(marks) + ";\n" + data
         if p.name == "accent-atlas.js":
             mime = {".jpg":"image/jpeg", ".hdr":"application/octet-stream", ".glb":"model/gltf-binary"}
             assets = {f.name: "data:"+mime[f.suffix]+";base64,"+base64.b64encode(f.read_bytes()).decode()

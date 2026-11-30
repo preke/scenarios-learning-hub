@@ -4,7 +4,6 @@
 #tutor-host { grid-area:tutor; min-width:0; }
 @media(min-width:980px) {
   body:has(.studio-grid) { display:flex; flex-direction:column; height:100dvh; overflow:hidden; }
-  .workspace,.mast-inner { width:100%; max-width:1980px; padding-inline:clamp(12px,1.35vw,26px); }
   .workspace { display:flex; flex-direction:column; min-height:0; flex:1; padding-bottom:12px; }
   .studio-grid { grid-template-areas:"center tutor"; grid-template-columns:minmax(0,1fr) clamp(214px,19vw,322px); grid-template-rows:minmax(0,1fr); flex:1; min-height:0; }
   .studio-center { overflow:auto; overscroll-behavior:contain; }
@@ -118,8 +117,8 @@ body:has(.studio-grid) {display:block;height:auto;overflow:auto}
 #road-settings{border-block:1px solid #dbe5df;padding:8px 0}
 #road-sources{color:#3c6455}
 .task-topic{padding:8px 12px;border-left:3px solid #92bcab;background:#f2f7f4;margin:10px 0;font-size:13px;line-height:1.45;color:#274b40}
-.task-topic strong,.task-topic span{display:block}
-.task-topic a,.task-topic .cc-course-link{display:inline-block;margin-top:3px;color:#226454;font-size:12px;text-underline-offset:2px}
+.task-topic>strong,.task-topic>span{display:block}
+.task-topic>a{display:inline-block;margin-top:3px;color:#226454;font-size:12px;text-underline-offset:2px}
 #road-review label,#road-note,#road-citation{display:block}
 #road-note{width:100%;box-sizing:border-box;margin:6px 0 8px;padding:9px 10px;resize:vertical;border:1px solid #a4c2b5;border-radius:5px;font:inherit;font-size:14px}
 #road-citation{margin:4px 0 10px;color:#496457}

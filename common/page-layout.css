@@ -1,0 +1,7 @@
+/* Shared content edges for the catalog, scenario workbenches and standalone viewers. */
+:root {
+  --hub-page-limit: 1392px;
+  --hub-page-gutter: clamp(16px, 3vw, 48px);
+  --hub-page-width: min(var(--hub-page-limit), 100% - 2 * var(--hub-page-gutter));
+  --hub-page-inset: calc((100% - var(--hub-page-width)) / 2);
+}

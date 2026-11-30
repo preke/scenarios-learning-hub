@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Toyota Yaris · 量产车结构分解</title>
     <style>
-      * {
+      /* Shared content edges for the catalog, scenario workbenches and standalone viewers. */
+:root {
+  --hub-page-limit: 1392px;
+  --hub-page-gutter: clamp(16px, 3vw, 48px);
+  --hub-page-width: min(var(--hub-page-limit), 100% - 2 * var(--hub-page-gutter));
+  --hub-page-inset: calc((100% - var(--hub-page-width)) / 2);
+}
+* {
   box-sizing: border-box;
 }
 html {
@@ -23,9 +30,9 @@ body {
     sans-serif;
 }
 main {
-  max-width: 1200px;
+  width: var(--hub-page-width);
   margin: auto;
-  padding: 14px;
+  padding-block: 14px;
 }
 header {
   display: flex;
@@ -262,7 +269,7 @@ summary:focus-visible {
 }
 @media (max-width: 620px) {
   main {
-    padding: 8px;
+    padding-block: 8px;
   }
   .panel {
     grid-template-columns: 1fr;

@@ -19,8 +19,8 @@ const names = model
       .filter((n) => /^[a-z][a-z0-9-]*\.json$/.test(n))
       .map((n) => n.slice(0, -5))
       .sort();
-const [template, css, js] = await Promise.all(
-  ["template.html", "viewer.css", "viewer.js"].map((f) =>
+const [template, layout, css, js] = await Promise.all(
+  ["template.html", "../../common/page-layout.css", "viewer.css", "viewer.js"].map((f) =>
     readFile(join(directory, f), "utf8"),
   ),
 );
@@ -55,7 +55,7 @@ for (const name of names) {
     throw Error("车型分组与网格不匹配：" + name);
   const substitutions = {
     TITLE: escapeHtml(cfg.title),
-    STYLE: css.trim(),
+    STYLE: [layout.trim(), css.trim()].join("\n"),
     SCRIPT: js.trim(),
     CONFIG: stringify(cfg),
     GEOMETRY: stringify(geometry),

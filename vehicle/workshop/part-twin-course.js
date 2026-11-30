@@ -36,7 +36,7 @@ window.PartTwinCourse={
       const links=el('pt-course'),signature=[task.type,id,location.hash].join('|');
       const codes=[...new Set(def.courses.map(c=>c.code))];
       if(links.dataset.signature!==signature){
-        links.replaceChildren(...codes.map(code=>window.HubCourseLink(code,'parts?part='+id,task.type)));
+        links.replaceChildren(...codes.map(code=>window.HubSubjectCard(code)));
         links.dataset.signature=signature;
       }
       el('pt-law').textContent=task.model+' 本课对照量：'+observable+'。校准时'+(param.nominal===1?'将名义值乘以':'给名义值加上')+param.name+'。';

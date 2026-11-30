@@ -65,7 +65,7 @@
       <details class="pts-nav">
         <summary class="pts-header"><h2>部件原理与试验</h2><span class="pts-nav-toggle">更换部件</span></summary>
         <div class="pts-nav-body">
-          <div class="pts-nav-top"><label class="pts-filter">按课程筛选<select class="pts-course-filter"></select></label><div class="pts-progress"><b></b><progress aria-label="当前车型部件任务进度"></progress><span class="pts-persistence"></span></div></div>
+          <div class="pts-nav-top"><label class="pts-filter" lang="en">Filter by subject<select class="pts-course-filter"></select></label><div class="pts-progress"><b></b><progress aria-label="当前车型部件任务进度"></progress><span class="pts-persistence"></span></div></div>
           <div class="pts-parts" aria-label="部件任务"></div><span class="pts-total" aria-live="polite"></span>
         </div>
       </details>
@@ -113,7 +113,7 @@
       if(!Array.isArray(list)||!list.length)throw new Error('该车型缺少部件任务。');
       subjects=[...new Set(list.flatMap(t=>t.courses.map(c=>c.name)))];
       subject='';
-      filter.replaceChildren(new Option('全部课程',''),...subjects.map(s=>new Option(s,s)));
+      filter.replaceChildren(new Option('All subjects',''),...subjects.map(s=>new Option(s,s)));
       car=state.cars[active];
       if(!car||typeof car!=='object'||!car.parts||typeof car.parts!=='object')car=state.cars[active]={parts:{}};
       const match=id=>list.find(t=>t.partId===id);

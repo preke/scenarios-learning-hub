@@ -76,7 +76,8 @@ def build(manifest, output):
     (here / 'models-data.js').write_text(model_script, encoding='utf-8')
     if '</script' in runtime.lower():
         raise ValueError('The viewer code contains an HTML script closing tag')
-    page = template.replace('__VIEWER_SCRIPT__', runtime).replace('__MODELS_SCRIPT__', model_script)
+    layout = (here.parents[2] / 'common' / 'page-layout.css').read_text(encoding='utf-8').strip()
+    page = template.replace('__PAGE_LAYOUT__', layout).replace('__VIEWER_SCRIPT__', runtime).replace('__MODELS_SCRIPT__', model_script)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(page, encoding='utf-8')
     print('Embedded ' + ', '.join(f'{i["id"]}: {len(i["topics"])} assemblies ({i["sha256"][:12]})' for i in built))

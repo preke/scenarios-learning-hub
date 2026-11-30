@@ -15,8 +15,8 @@ function normalizeType(type) {
 }
 
 // Only the fixed, authored interface is parsed here. Model metadata is displayed with textContent.
-const interfaceMarkup = `<header><h1>整车爆炸图</h1><div class="vehicle-switch" role="group" aria-label="动力类型"><button data-kind="ice" aria-pressed="false">燃油</button><button data-kind="hybrid" aria-pressed="false">混动</button><button data-kind="bev" aria-pressed="true">纯电</button></div></header>
-<main><div class="plate">
+const interfaceMarkup = `<header part="header"><h1>整车爆炸图</h1><div class="vehicle-switch" role="group" aria-label="动力类型"><button data-kind="ice" aria-pressed="false">燃油</button><button data-kind="hybrid" aria-pressed="false">混动</button><button data-kind="bev" aria-pressed="true">纯电</button></div></header>
+<main part="main"><div class="plate">
 <div class="figure-heading"><h2 id="vehicle-title">整车总成</h2><p>拖动旋转，滚轮缩放。点选总成查看安装位置与相关课程。</p></div>
 <div class="view"><canvas id="canvas" tabindex="0" aria-label="整车三维爆炸图。方向键旋转，加减键缩放。"></canvas><svg class="wires" id="wires" aria-hidden="true"></svg><div class="overlay" id="tags" aria-label="整车总成标注"></div><div class="tools"><button id="zoomin" title="放大" aria-label="放大">＋</button><button id="zoomout" title="缩小" aria-label="缩小">−</button><button id="reset" title="复位视角">复位</button></div><p id="state" role="status"></p></div>
 <div class="controls"><button id="collapse" aria-pressed="false">合成整车</button><label for="explosion">展开程度</label><input id="explosion" type="range" min="0" max="100" value="100"><output id="amount" for="explosion">100%</output><button id="expand" aria-pressed="true">拆开整车</button></div>

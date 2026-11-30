@@ -36,7 +36,7 @@ window.NetworkAeroUI=(()=>{
     const carName={ice:'燃油样车',hev:'48 V 轻混样车',bev:'纯电样车'}[type];
     const criterion=can?'匀速时仪表误差 ≤ 1 km/h。停车后显示有效零速，持续发报时过期误报 0 次，停发后 ≤ 400 ms 提示过期。':'后排头部余量 ≥ 75 mm。在 80 km/h 下，改型的风阻功率须比原车低至少 10%。';
     const startHint=can?'保持接线和换算设置不动，启动滚筒。依次点轮速传感器、制动 ECU、报文监视器和组合仪表。数据从哪一站开始变化？':'保持车顶、护板和来流速度不动，只换车尾。后排头部余量和同速风阻各往哪边变？';
-    const why=(code,question,explanation)=>'<details class="fx-trace"><summary>'+question+'</summary><p>'+explanation+'</p><button type="button" class="fx-course-jump" data-course-jump="'+code+'">查看对应课程主题 ↑</button></details>';
+    const why=(code,question,explanation)=>'<details class="fx-trace"><summary>'+question+'</summary><p>'+explanation+'</p><button type="button" class="fx-course-jump" lang="en" data-course-jump="'+code+'">View the '+code+' topic ↑</button></details>';
     const sensorWhy=why('ISE204','为什么要沿信号链逐站读数？','轮端先产生脉冲。ECU 用脉冲数、每转脉冲数和轮周长换算速度。保留滚筒基准，逐站比较可以找到读数最先偏离的位置。');
     const frameWhy=why('EIE3333','为什么车速是零和报文过期要分开看？','帧龄 = 当前时刻 − 最近收到一帧的时刻。有效帧可以报告零速，停发后帧龄会继续增长，超过超时窗口才提示过期。');
     const flowWhy=why('ME34004','为什么同速下两种外形的风阻不同？','风阻 = ½ ρ Cd A v²。来流速度相同时，可用迎风面积 A 和预设阻力系数 Cd 解释风阻差异。尾流线为定性示意。');

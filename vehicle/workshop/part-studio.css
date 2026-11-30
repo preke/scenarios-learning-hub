@@ -12,7 +12,8 @@
 .pts-nav[open] .pts-nav-toggle::after{transform:translateY(2px) rotate(225deg)}
 .pts-nav-body{background:#f5f9f6;border-bottom:1px solid #ceddd3;padding:13px 22px}
 .pts-nav-top{align-items:start;margin-bottom:10px}
-.pts-filter{display:flex;gap:7px;align-items:center;color:#476153;font-size:12px}
+.pts-filter{display:flex;flex-wrap:wrap;gap:7px;align-items:center;min-width:0;max-width:100%;color:#476153;font-size:12px}
+.pts-course-filter{min-width:0;max-width:100%}
 .pts-course-filter,.pts-axis-select{border:1px solid #becfc3;border-radius:4px;color:#2d5946;background:white;font:inherit;padding:4px 5px;cursor:pointer}
 .pts-progress{display:grid;grid-template-columns:auto 52px;align-items:center;gap:1px 7px;text-align:right}
 .pts-progress b{font-size:12px;color:#3e5c4e}

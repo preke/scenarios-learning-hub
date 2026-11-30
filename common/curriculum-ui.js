@@ -1,6 +1,15 @@
 (() => {
   const catalog = window.HubCurriculum;
   const courses = window.PolyUCourses;
+  const marksDirectory = new URL('../assets/departments/',document.currentScript?.src || document.baseURI);
+  const departments = {
+    PM: 'Department of Physics and Materials',
+    ME: 'Department of Mechanical Engineering',
+    EEE: 'Department of Electrical and Electronic Engineering',
+    ISE: 'Department of Industrial and Systems Engineering',
+    AAE: 'Department of Aeronautical and Aviation Engineering',
+    COMP: 'Department of Computing'
+  };
   function selectedCourse() {
     const code=location.protocol==='file:' && history.state?.localCourse!==undefined
       ? history.state.localCourse : new URLSearchParams(location.search).get('course');
@@ -47,23 +56,65 @@
     return link;
   }
   window.HubCourseLink = courseLink;
-  function topicRow([code,topic]) {
+  function subjectCard(code,onSelect) {
     const course = courses[code];
-    const url = new URL(course.topicSource || course.synopsis);
+    const card = el('div',null,'cc-course-card');
+    card.lang = 'en';
+    const body = onSelect ? button(null,onSelect) : el('div');
+    body.className = 'cc-subject-body';
+    const heading = el('span',null,'cc-course-heading');
+    if (Object.hasOwn(departments,course.department)) {
+      const mark = el('img',null,'cc-department-mark');
+      mark.src = window.HubDepartmentMarks?.[course.department] ||
+        new URL(course.department.toLowerCase() + '.png',marksDirectory).href;
+      mark.alt = departments[course.department];
+      heading.append(mark);
+    }
+    heading.append(el('span',code,'cc-code'));
+    body.append(heading,el('span',course.title,'cc-name'));
+    const introduction = referenceLink('Subject introduction',course.syllabusPdf || course.synopsis,'cc-introduction-link');
+    introduction.setAttribute('aria-label','Subject introduction for ' + code + ' (PDF, opens in a new tab)');
+    card.append(body,introduction);
+    return card;
+  }
+  window.HubSubjectCard = code=>subjectCard(code);
+  window.HubModuleTopicId = ([code,topic]) =>
+    'module-topic-'+code+'-'+Object.keys(courses[code].topics).indexOf(topic);
+  function topicLink([code,topic]) {
+    const course = courses[code];
+    const url = new URL(course.syllabusPdf || course.synopsis);
     const page = course.topics[topic];
     const search = 'search=' + encodeURIComponent('"' + topic + '"');
     url.hash = page ? page + '&' + search : search;
     const link = referenceLink(topic,url,'cc-topic-link');
     link.title = code + ' · ' + topic;
-    const line = el('div',null,'cc-topic-name');
-    line.append('Key Module · ',link);
-    const row = el('div',null,'cc-topic');
-    row.append(courseLink(code),line);
-    return row;
+    return link;
   }
-  window.HubTopicRow = topicRow;
-  window.HubModuleTopicId = ([code,topic]) =>
-    'module-topic-'+code+'-'+Object.keys(courses[code].topics).indexOf(topic);
+  function subjectWithTopics(uses,withIds) {
+    const card = subjectCard(uses[0][0]);
+    card.classList.add('cc-topic');
+    const list = el('ul',null,'cc-topic-list');
+    for (const use of uses) {
+      const item = el('li');
+      if (withIds) item.id = window.HubModuleTopicId(use);
+      item.append(topicLink(use));
+      list.append(item);
+    }
+    const body = card.querySelector('.cc-subject-body');
+    body.append(el('span',uses.length === 1 ? 'Topic' : 'Topics','cc-topic-label'),list);
+    return card;
+  }
+  window.HubTopicRow = use=>subjectWithTopics([use]);
+  function topicGrid(uses,withIds=false) {
+    const bySubject = new Map();
+    for (const use of uses) {
+      if (!bySubject.has(use[0])) bySubject.set(use[0],[]);
+      bySubject.get(use[0]).push(use);
+    }
+    const grid = el('div',null,'cc-topic-grid');
+    for (const group of bySubject.values()) grid.append(subjectWithTopics(group,withIds));
+    return grid;
+  }
   let sceneCourse=initialCourse;
   function topicRows(task,selected) {
     const rows = el('div',null,'cc-topics');
@@ -71,13 +122,15 @@
       rows.hidden = true;
       return rows;
     }
-    const others = el('details');
-    others.append(el('summary','本实验还用到的课程'));
-    const prioritize = selected && task.uses.some(([code])=>code===selected);
-    for (const use of task.uses) {
-      (prioritize && use[0]!==selected ? others : rows).append(topicRow(use));
+    rows.lang = 'en';
+    const matched = task.uses.filter(([code])=>code===selected);
+    rows.append(topicGrid(matched.length ? matched : task.uses));
+    if (matched.length && matched.length < task.uses.length) {
+      const others = el('details');
+      others.append(el('summary','Other subjects used in this activity'),
+        topicGrid(task.uses.filter(([code])=>code!==selected)));
+      rows.append(others);
     }
-    if (others.children.length>1) rows.append(others);
     return rows;
   }
   window.HubTopicRows = task=>{
@@ -86,8 +139,17 @@
     rows.dataset.course=sceneCourse;
     return rows;
   };
+  function revealSubject(grid,card) {
+    if (!card) return;
+    const bounds = grid.getBoundingClientRect();
+    const item = card.getBoundingClientRect();
+    if (item.right > bounds.right) grid.scrollLeft += item.right - bounds.right;
+    else if (item.left < bounds.left) grid.scrollLeft += item.left - bounds.left;
+  }
   function indexPage(host) {
     const grid = host.querySelector('.cc-grid');
+    const countLabel = host.querySelector('.cc-count');
+    const rationale = host.querySelector('.cc-rationale');
     const cards = [...document.querySelectorAll('[data-scenario-card]')];
     const buttons = new Map();
     function select(code) {
@@ -102,7 +164,14 @@
         const launch = card.querySelector('.launch');
         launch.href=withCourse(launch.dataset.base,code).href;
       }
-      host.querySelector('output').textContent = code ? count+' 个相关场景' : Object.keys(courses).length+' 门课程 · '+count+' 个场景';
+      const scenarioCount = count + (count === 1 ? ' scenario' : ' scenarios');
+      countLabel.textContent = code
+        ? scenarioCount + ' for ' + code
+        : Object.keys(courses).length + ' subjects · ' + scenarioCount;
+      const sentence = courses[code]?.rationale || '';
+      rationale.hidden = !sentence;
+      rationale.replaceChildren(...sentence.split('**').map((part, index) =>
+        index % 2 ? el('strong', part) : part));
     }
     for (const card of cards) {
       const link=card.querySelector('.launch');
@@ -111,41 +180,40 @@
     const all=host.querySelector('.cc-all');
     all.onclick=()=>select('');
     buttons.set('',all);
-    for (const [code, course] of Object.entries(courses)) {
-      const b=button(null,()=>select(code));
-      b.setAttribute('aria-label',window.polyuCourseLabel(code));
-      const name=el('span',null,'cc-name');
-      const lastWord=course.title.lastIndexOf(' ')+1;
-      name.append(course.title.slice(0,lastWord),el('span',course.title.slice(lastWord)+' ('+course.department+')','cc-name-end'));
-      b.append(el('span',code,'cc-code'),name);
-      buttons.set(code,b);
-      grid.append(b);
+    for (const code of Object.keys(courses)) {
+      const card = subjectCard(code,()=>select(code));
+      buttons.set(code,card.querySelector('button'));
+      grid.append(card);
     }
-    select(initialCourse);
+    const linkedCourse = new URLSearchParams(location.search).get('course');
+    select(Object.hasOwn(courses,linkedCourse) ? linkedCourse : '');
+    if (linkedCourse) revealSubject(grid,buttons.get(linkedCourse));
   }
   function scenePage(host) {
     const scene=host.dataset.curriculum, tasks=catalog[scene], vehicle=scene==='vehicle';
     const nav=document.querySelector(scene==='robot-arm'?'.journey-steps':'.steps');
     const intro=el('details',null,'cc-panel cc-intro');
+    intro.lang='en';
     const summary=el('summary');
     intro.append(summary);
     intro.open=true;
-    const choices=el('div',null,'cc-choices'), matches=el('div',null,'cc-tasks');
+    const choices=el('div',null,'cc-grid cc-choices'), matches=el('div',null,'cc-tasks');
     intro.append(choices,matches);
     const home=host.dataset.hub && document.querySelector('.hub-home');
     const courseButtons=new Map();
     for(const code of new Set(tasks.flatMap(task=>task.uses.map(use=>use[0])))) {
-      const item=button(window.polyuCourseLabel(code),()=>{
+      const card=subjectCard(code,()=>{
         sceneCourse=sceneCourse===code?'':code;
         rememberCourse(sceneCourse);
         show();
       });
-      courseButtons.set(code,item);
-      choices.append(item);
+      courseButtons.set(code,card);
+      choices.append(card);
     }
     if (vehicle) document.querySelector('.lesson-head').after(intro);
     else host.append(intro);
     const panel=el('section',null,'cc-panel cc-current');
+    panel.lang='en';
     function start(task,focus=true) {
       if (vehicle) {
         host.dispatchEvent(new CustomEvent('open-vehicle-task',{detail:task.key}));
@@ -178,14 +246,9 @@
       }
       if (moduleSlot) {
         if (panel.parentElement===moduleSlot && panel.dataset.experiment===active.key) return;
-        const rows=el('div',null,'cc-topics cc-module-topics');
-        for (const use of active.uses) {
-          const row=topicRow(use);
-          row.id=window.HubModuleTopicId(use);
-          rows.append(row);
-        }
+        const rows=topicGrid(active.uses,true);
         panel.dataset.experiment=active.key;
-        panel.replaceChildren(el('h3','本实验关联课程'),rows);
+        panel.replaceChildren(el('h3','Subjects and topics'),rows);
         moduleSlot.append(panel);
         return;
       }
@@ -203,7 +266,7 @@
           return;
         }
       }
-      panel.replaceChildren(el('strong','课程与主题'),topicRows(active,sceneCourse));
+      panel.replaceChildren(el('h3','Subjects and topics'),topicRows(active,sceneCourse));
       if (vehicle) host.append(panel);
       else document.querySelector(active.target)?.after(panel);
     }
@@ -214,10 +277,10 @@
         sceneCourse='';
         rememberCourse('');
       }
-      summary.textContent='这个场景用到哪些课程？（'+codes.size+' 门）';
-      for(const [code,item] of courseButtons) {
-        item.hidden=!codes.has(code);
-        item.setAttribute('aria-pressed',String(code===sceneCourse));
+      summary.textContent='Subjects in this scenario ('+codes.size+')';
+      for(const [code,card] of courseButtons) {
+        card.hidden=!codes.has(code);
+        card.querySelector('button').setAttribute('aria-pressed',String(code===sceneCourse));
       }
       if(home)home.href=withCourse(host.dataset.hub,sceneCourse).href;
       const selection=[sceneCourse,host.dataset.car||''].join('/');
@@ -225,8 +288,9 @@
         matches.dataset.selection=selection;
         matches.replaceChildren();
         if(sceneCourse) {
+          revealSubject(choices,courseButtons.get(sceneCourse));
           const hits=available.filter(t=>t.uses.some(([c])=>c===sceneCourse));
-          matches.append(el('strong','这门课用于'));
+          matches.append(el('strong','Activities using this subject'));
           for(const t of hits)matches.append(button(t.title+' →',()=>start(t)));
         }
       }
